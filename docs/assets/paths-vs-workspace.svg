@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-labelledby="t d">
+<title id="t">tsconfig paths versus workspace dependencies</title>
+<desc id="d">Five consumers compared. With tsconfig paths only the type checker understands the alias: Node fails on the emitted JavaScript and on TypeScript sources, and other tools need their own alias setup. With workspace:* and exports, every consumer resolves the import by the same rule.</desc>
+<style>
+text{font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;fill:#e2e8f0}
+.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace}
+.b{font-weight:700}
+@keyframes a1{0%{opacity:0.2}7.143%{opacity:0.2}10%{opacity:1}100%{opacity:1}}.a1{animation:a1 14s linear infinite}
+@keyframes a2{0%{opacity:0.2}21.429%{opacity:0.2}24.286%{opacity:1}100%{opacity:1}}.a2{animation:a2 14s linear infinite}
+@keyframes a3{0%{opacity:0.2}35.714%{opacity:0.2}38.571%{opacity:1}100%{opacity:1}}.a3{animation:a3 14s linear infinite}
+@keyframes a4{0%{opacity:0.2}50%{opacity:0.2}52.857%{opacity:1}100%{opacity:1}}.a4{animation:a4 14s linear infinite}
+@keyframes a5{0%{opacity:0.2}64.286%{opacity:0.2}67.143%{opacity:1}100%{opacity:1}}.a5{animation:a5 14s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="600" height="600" rx="14" fill="#0f172a"/>
+<text x="300" y="32" font-size="18" fill="#e2e8f0" text-anchor="middle" class="b">Same import, two ways to resolve it</text>
+<g ><rect x="228" y="48" width="170" height="28" rx="14" fill="#0f172a" stroke="#f87171" stroke-width="1.2"/><text x="313" y="66.55" font-size="13" fill="#f87171" text-anchor="middle" class="m">tsconfig paths</text></g>
+<g ><rect x="410" y="48" width="170" height="28" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="1.2"/><text x="495" y="66.2" font-size="12" fill="#34d399" text-anchor="middle" class="m">workspace:* + exports</text></g>
+<g class="a1" opacity="1">
+<text x="20" y="136" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">tsc type check</text>
+<rect x="228" y="92" width="170" height="82" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.8"/>
+<text x="246" y="130" font-size="26" fill="#34d399" text-anchor="middle" class="b">✓</text>
+<text x="264" y="122" font-size="13" fill="#e2e8f0" text-anchor="start">resolves the</text>
+<text x="264" y="139" font-size="13" fill="#e2e8f0" text-anchor="start">alias</text>
+<rect x="410" y="92" width="170" height="82" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.8"/>
+<text x="428" y="130" font-size="26" fill="#34d399" text-anchor="middle" class="b">✓</text>
+<text x="446" y="122" font-size="13" fill="#e2e8f0" text-anchor="start">resolves by</text>
+<text x="446" y="139" font-size="13" fill="#e2e8f0" text-anchor="start">exports</text>
+</g>
+<g class="a2" opacity="1">
+<text x="20" y="230" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">Node runs the emitted JS</text>
+<rect x="228" y="186" width="170" height="82" rx="10" fill="#1e293b" stroke="#f87171" stroke-width="1.8"/>
+<text x="246" y="224" font-size="26" fill="#f87171" text-anchor="middle" class="b">✗</text>
+<text x="264" y="216" font-size="13" fill="#e2e8f0" text-anchor="start">alias is left in</text>
+<text x="264" y="233" font-size="13" fill="#e2e8f0" text-anchor="start">dist, Node cannot</text>
+<text x="264" y="250" font-size="13" fill="#e2e8f0" text-anchor="start">find it</text>
+<rect x="410" y="186" width="170" height="82" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.8"/>
+<text x="428" y="224" font-size="26" fill="#34d399" text-anchor="middle" class="b">✓</text>
+<text x="446" y="216" font-size="13" fill="#e2e8f0" text-anchor="start">default →</text>
+<text x="446" y="233" font-size="13" fill="#e2e8f0" text-anchor="start">dist/index.js</text>
+</g>
+<g class="a3" opacity="1">
+<text x="20" y="324" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">Node runs the .ts files</text>
+<rect x="228" y="280" width="170" height="82" rx="10" fill="#1e293b" stroke="#f87171" stroke-width="1.8"/>
+<text x="246" y="318" font-size="26" fill="#f87171" text-anchor="middle" class="b">✗</text>
+<text x="264" y="310" font-size="13" fill="#e2e8f0" text-anchor="start">Node ignores</text>
+<text x="264" y="327" font-size="13" fill="#e2e8f0" text-anchor="start">tsconfig, same</text>
+<text x="264" y="344" font-size="13" fill="#e2e8f0" text-anchor="start">failure</text>
+<rect x="410" y="280" width="170" height="82" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.8"/>
+<text x="428" y="318" font-size="26" fill="#34d399" text-anchor="middle" class="b">✓</text>
+<text x="446" y="310" font-size="13" fill="#e2e8f0" text-anchor="start">run with the</text>
+<text x="446" y="327" font-size="13" fill="#e2e8f0" text-anchor="start">@acme/source</text>
+<text x="446" y="344" font-size="13" fill="#e2e8f0" text-anchor="start">condition</text>
+</g>
+<g class="a4" opacity="1">
+<text x="20" y="418" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">Vite, Vitest</text>
+<rect x="228" y="374" width="170" height="82" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.8"/>
+<text x="246" y="412" font-size="26" fill="#fbbf24" text-anchor="middle" class="b">!</text>
+<text x="264" y="404" font-size="13" fill="#e2e8f0" text-anchor="start">needs alias</text>
+<text x="264" y="421" font-size="13" fill="#e2e8f0" text-anchor="start">config or a</text>
+<text x="264" y="438" font-size="13" fill="#e2e8f0" text-anchor="start">plugin</text>
+<text x="264" y="455" font-size="13" fill="#e2e8f0" text-anchor="start">(unverified)</text>
+<rect x="410" y="374" width="170" height="82" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.8"/>
+<text x="428" y="412" font-size="26" fill="#34d399" text-anchor="middle" class="b">✓</text>
+<text x="446" y="404" font-size="13" fill="#e2e8f0" text-anchor="start">one conditions</text>
+<text x="446" y="421" font-size="13" fill="#e2e8f0" text-anchor="start">setting in the</text>
+<text x="446" y="438" font-size="13" fill="#e2e8f0" text-anchor="start">config</text>
+</g>
+<g class="a5" opacity="1">
+<text x="20" y="512" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">Any other tool</text>
+<rect x="228" y="468" width="170" height="82" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.8"/>
+<text x="246" y="506" font-size="26" fill="#fbbf24" text-anchor="middle" class="b">!</text>
+<text x="264" y="498" font-size="13" fill="#e2e8f0" text-anchor="start">its own alias</text>
+<text x="264" y="515" font-size="13" fill="#e2e8f0" text-anchor="start">table to keep in</text>
+<text x="264" y="532" font-size="13" fill="#e2e8f0" text-anchor="start">sync</text>
+<rect x="410" y="468" width="170" height="82" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.8"/>
+<text x="428" y="506" font-size="26" fill="#34d399" text-anchor="middle" class="b">✓</text>
+<text x="446" y="498" font-size="13" fill="#e2e8f0" text-anchor="start">reads</text>
+<text x="446" y="515" font-size="13" fill="#e2e8f0" text-anchor="start">node_modules and</text>
+<text x="446" y="532" font-size="13" fill="#e2e8f0" text-anchor="start">exports</text>
+</g>
+<text x="300" y="576" font-size="12" fill="#94a3b8" text-anchor="middle">Rows 2 and 3 on the paths side were run for this book; see page 11.</text>
+</svg>

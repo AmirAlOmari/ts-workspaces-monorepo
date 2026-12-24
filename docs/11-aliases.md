@@ -1,0 +1,88 @@
+# 11. Path aliases versus workspace resolution
+
+Prev: [10. Nx](10-nx.md) · Next: [12. Life of a command](12-life-of-a-command.md) · Index: [book](README.md)
+
+The first question of this project was how TypeScript path aliases fit a monorepo. The short answer: **they do not have to**. This page shows what `paths` really does, what breaks, and the one alias mechanism that does work everywhere, with the experiments that back each claim.
+
+## Four things people call an alias
+
+| Mechanism                                                                 | Who reads it                            | Typical use                                                               |
+| ------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------- |
+| `compilerOptions.paths` in tsconfig                                       | the TypeScript compiler and editor only | `@/utils/x` inside one app, or `@acme/core` pointing at a sibling's `src` |
+| A bundler or test-runner alias (`resolve.alias`, a tsconfig-paths plugin) | that one tool                           | the same strings, repeated in tool config                                 |
+| `package.json` `"imports"` (subpath imports, keys start with `#`)         | Node, TypeScript, Vite and Vitest       | aliases **inside one package**                                            |
+| `workspace:*` dependency plus `exports`                                   | everything that resolves packages       | **between packages**                                                      |
+
+This repo uses the last row between packages and the third row inside a package when one is wanted. It uses no `paths`.
+
+![Five consumers compared: with paths, Node and other tools fail or need extra setup; with workspace and exports, all resolve.](assets/paths-vs-workspace.svg)
+
+## What `paths` does, measured
+
+A scratch project with `"paths": { "@lib/*": ["./src/lib/*"] }` and `import { hi } from "@lib/a.js"` in `src/main.ts` (TypeScript 7.0.2, `module: nodenext`):
+
+1. `tsc` type-checks it and emits JavaScript, exit 0.
+2. The emitted `dist/main.js` still contains `import { hi } from "@lib/a.js";`. The compiler never rewrites aliases.
+3. `node dist/main.js` fails:
+
+   ```text
+   Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@lib/a.js' imported from .../dist/main.js
+   ```
+
+4. Running the `.ts` file directly with Node's type stripping fails with the same error, because Node does not read tsconfig.
+
+So `paths` is a promise made to the type checker only. Every other consumer needs its own copy of the table (a Vite alias, a Vitest alias, a bundler plugin, a post-compile rewriter), and the copies drift. For Vite, Vitest and other tools the exact setup was **not run here**: the claim is "they need configuration", not a specific recipe.
+
+Two TypeScript 7 details found on the way:
+
+- `baseUrl` is **removed**: `error TS5102: Option 'baseUrl' has been removed`. Old tutorials that start with `baseUrl: "."` do not apply.
+- Without `baseUrl`, each `paths` target must start with `./`, otherwise `error TS5090: Non-relative paths are not allowed. Did you forget a leading './'?`.
+
+TypeScript 6.0.3 accepted the same `paths` config (no `baseUrl`) with `--noEmit`; whether it still accepts `baseUrl` itself was not checked (**to verify** if you migrate an old repo).
+
+## Between packages: `workspace:*` and `exports`
+
+This is [page 3](03-pnpm.md#resolution-without-paths). The import is the package name, the symlink gets the compiler and Node to the package, and `exports` with the `@acme/source` condition decides between source and build output. No consumer needs a second table.
+
+## Inside one package: `imports`
+
+When a package wants short internal specifiers (`#internal/scale` instead of `../../internal/scale.ts`), use the `imports` field with the **same source condition**:
+
+```json
+"imports": {
+  "#internal/*": {
+    "@acme/source": "./src/internal/*.ts",
+    "default": "./dist/internal/*.js"
+  }
+}
+```
+
+Checked in this repo's real configuration, with a file `packages/core/src/internal/scale.ts` imported as `#internal/scale` from `core`'s `index.ts`:
+
+| Step                                                   | Result                                                                                        |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| `tsc -b` (TS 7.0.2, base config unchanged)             | builds, no new compiler options needed; `dist/internal/scale.js` emitted                      |
+| `dist/index.js` keeps the specifier                    | `import { scale } from "#internal/scale"` (Node resolves it through `default`)                |
+| `node apps/cli/dist/index.js`                          | works                                                                                         |
+| `node --conditions=@acme/source apps/cli/src/index.ts` | works                                                                                         |
+| Vitest 5.0.5 with the existing `vitest.config.ts`      | a test in `core` importing the code passes                                                    |
+| Edit only `scale.ts`, then `tsc -b --verbose`          | `core` rebuilds, `utils` and `cli` report "up to date with .d.ts files from its dependencies" |
+
+Rules: keys must start with `#`; every entry needs a `default` (or another condition Node uses at runtime) pointing into `dist`, or the emitted code breaks in production; keep `@acme/source` first. Not tried here: `imports` entries that map to another package, and the Oxlint type-aware pass on files that use `#` specifiers (**to verify**).
+
+## When a bundler alias is still fine
+
+An application that is only ever built by one bundler (a Vite web app, say) can keep an alias like `@/` inside that app: the bundler is the only runtime consumer. Keep three limits: the alias stays inside one app, it never points into another package, and the type checker and the bundler read the same mapping (one `paths` entry plus one bundler alias, or better, the `imports` recipe above, which needs no plugin). Library packages, scripts and anything run by Node should not use `paths` at all.
+
+## Decision
+
+```mermaid
+flowchart TD
+  q["I want a short import specifier"] --> a{"Between packages?"}
+  a -->|yes| w["workspace:* + exports<br/>(one name per package)"]
+  a -->|no| b{"Run by Node, tests or library consumers?"}
+  b -->|yes| i["package.json imports (#...)<br/>with the @acme/source condition"]
+  b -->|"no, one bundled app"| c["bundler alias is acceptable,<br/>keep it inside that app"]
+```
+
+Related: [troubleshooting](13-troubleshooting.md) for the errors above, [glossary](14-glossary.md) for the terms.

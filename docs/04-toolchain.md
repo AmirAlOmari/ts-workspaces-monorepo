@@ -26,6 +26,8 @@ Measured on the 40-package repo ([7](07-benchmarks.md)), same tool versions:
 | Tests            |      5.5 s |  5.4 s |
 | Pack/build       |      9.2 s | 10.6 s |
 
+![Bar chart: standalone tools versus vp on lint, format check, tests and pack.](assets/chart-standalone-vs-vp.svg)
+
 `vp` adds about 0.3 s start-up per command because it loads `vite.config.ts`. Install is 84 store entries with `vp` and 67 without. `vp pack` is tsdown (Rolldown + OXC) plus a separate declaration step and does no type check. In-process, with `isolatedDeclarations`, it was about 3 s; `tsc -b` on the same graph took 1.6 s, and the per-package process overhead of `vp run -r` was about 5.5 s of the 11.7 s. Not measured: `vp build`, tsdown workspace mode, watch, coverage.
 
 ## Pros and cons of Vite+
@@ -42,6 +44,8 @@ Cons: lock-in (`vite-plus` imports for tests, `vite` aliased to a VoidZero fork)
 
 ## Why not ESLint and Prettier
 
-Measured scan times were 7.5 s (ESLint no types), 23 s (type-aware), 9.4 s (Prettier) against 0.4 to 2 s for Oxlint and 0.4 s for Oxfmt, but the rule sets differ and ESLint's plugin ecosystem is far larger. If you need a rule Oxlint lacks, run ESLint for that rule only; **to verify** how the two overlap in your codebase.
+Measured scan times were 7.5 s (ESLint no types), 23 s (type-aware), 9.4 s (Prettier) against 0.4 to 2 s for Oxlint and 0.4 s for Oxfmt, but the rule sets differ and ESLint's plugin ecosystem is far larger. ![Bar chart: ESLint and Prettier scan times versus Oxlint and Oxfmt.](assets/chart-lint-fmt-scan.svg)
+
+If you need a rule Oxlint lacks, run ESLint for that rule only; **to verify** how the two overlap in your codebase.
 
 Next: how tests fit, in [5. Testing](05-testing.md).

@@ -6,6 +6,10 @@ A reusable bootstrap for TypeScript projects. The reasoning, measurements and tr
 - **Build boundary:** TypeScript project references (`composite`). Dependents read only a dependency's `.d.ts` during `tsc -b`.
 - **References are generated**, never hand-edited: `pnpm sync-refs` (CI runs `--check`).
 
+## Learn how it works
+
+The book has animated diagrams, measured charts, a troubleshooting guide and a glossary: start at the [docs index](docs/README.md). Quick links: [how imports resolve](docs/03-pnpm.md#resolution-without-paths), [how `tsc -b` skips work](docs/02-typescript.md#how-tsc--b-orders-and-skips-work), [path aliases and why not `paths`](docs/11-aliases.md), [errors](docs/13-troubleshooting.md).
+
 ## Commands
 
 | Command                                     | Does                                                      |

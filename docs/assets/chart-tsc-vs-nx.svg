@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 736" width="600" height="736" role="img" aria-labelledby="t d">
+<title id="t">tsc -b versus Nx, 40 packages</title>
+<desc id="d">Cold build: tsc -b 2.30 s, Nx 6.00 s, Nx with d.ts inputs 6.49 s. Nothing changed: 0.09, 0.60, 0.63. Body change at the bottom of the graph: 0.19, 3.34, 1.10. API change at the bottom: 0.24, 3.09, 1.45. Change at the top: 0.19, 1.01, 0.99.</desc>
+<style>
+text{font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;fill:#e2e8f0}
+.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace}
+.b{font-weight:700}
+@keyframes a1{0%{stroke-dashoffset:141.75654853620955}4.8%{stroke-dashoffset:141.75654853620955}10.4%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:141.75654853620955}100%{stroke-dashoffset:141.75654853620955}}.a1{animation:a1 12.5s linear infinite}
+@keyframes a2{0%{opacity:0}9.6%{opacity:0}11.2%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a2{animation:a2 12.5s linear infinite}
+@keyframes a3{0%{stroke-dashoffset:369.79969183359015}6.24%{stroke-dashoffset:369.79969183359015}11.84%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:369.79969183359015}100%{stroke-dashoffset:369.79969183359015}}.a3{animation:a3 12.5s linear infinite}
+@keyframes a4{0%{opacity:0}11.04%{opacity:0}12.64%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a4{animation:a4 12.5s linear infinite}
+@keyframes a5{0%{stroke-dashoffset:400}7.68%{stroke-dashoffset:400}13.28%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:400}100%{stroke-dashoffset:400}}.a5{animation:a5 12.5s linear infinite}
+@keyframes a6{0%{opacity:0}12.48%{opacity:0}14.08%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a6{animation:a6 12.5s linear infinite}
+@keyframes a7{0%{stroke-dashoffset:57.14285714285714}13.6%{stroke-dashoffset:57.14285714285714}19.2%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:57.14285714285714}100%{stroke-dashoffset:57.14285714285714}}.a7{animation:a7 12.5s linear infinite}
+@keyframes a8{0%{opacity:0}18.4%{opacity:0}20%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a8{animation:a8 12.5s linear infinite}
+@keyframes a9{0%{stroke-dashoffset:380.9523809523809}15.04%{stroke-dashoffset:380.9523809523809}20.64%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:380.9523809523809}100%{stroke-dashoffset:380.9523809523809}}.a9{animation:a9 12.5s linear infinite}
+@keyframes a10{0%{opacity:0}19.84%{opacity:0}21.44%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a10{animation:a10 12.5s linear infinite}
+@keyframes a11{0%{stroke-dashoffset:400}16.48%{stroke-dashoffset:400}22.08%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:400}100%{stroke-dashoffset:400}}.a11{animation:a11 12.5s linear infinite}
+@keyframes a12{0%{opacity:0}21.28%{opacity:0}22.88%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a12{animation:a12 12.5s linear infinite}
+@keyframes a13{0%{stroke-dashoffset:22.754491017964074}22.4%{stroke-dashoffset:22.754491017964074}28%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:22.754491017964074}100%{stroke-dashoffset:22.754491017964074}}.a13{animation:a13 12.5s linear infinite}
+@keyframes a14{0%{opacity:0}27.2%{opacity:0}28.8%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a14{animation:a14 12.5s linear infinite}
+@keyframes a15{0%{stroke-dashoffset:400}23.84%{stroke-dashoffset:400}29.44%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:400}100%{stroke-dashoffset:400}}.a15{animation:a15 12.5s linear infinite}
+@keyframes a16{0%{opacity:0}28.64%{opacity:0}30.24%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a16{animation:a16 12.5s linear infinite}
+@keyframes a17{0%{stroke-dashoffset:131.7365269461078}25.28%{stroke-dashoffset:131.7365269461078}30.88%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:131.7365269461078}100%{stroke-dashoffset:131.7365269461078}}.a17{animation:a17 12.5s linear infinite}
+@keyframes a18{0%{opacity:0}30.08%{opacity:0}31.68%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a18{animation:a18 12.5s linear infinite}
+@keyframes a19{0%{stroke-dashoffset:31.067961165048548}31.2%{stroke-dashoffset:31.067961165048548}36.8%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:31.067961165048548}100%{stroke-dashoffset:31.067961165048548}}.a19{animation:a19 12.5s linear infinite}
+@keyframes a20{0%{opacity:0}36%{opacity:0}37.6%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a20{animation:a20 12.5s linear infinite}
+@keyframes a21{0%{stroke-dashoffset:400}32.64%{stroke-dashoffset:400}38.24%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:400}100%{stroke-dashoffset:400}}.a21{animation:a21 12.5s linear infinite}
+@keyframes a22{0%{opacity:0}37.44%{opacity:0}39.04%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a22{animation:a22 12.5s linear infinite}
+@keyframes a23{0%{stroke-dashoffset:187.70226537216828}34.08%{stroke-dashoffset:187.70226537216828}39.68%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:187.70226537216828}100%{stroke-dashoffset:187.70226537216828}}.a23{animation:a23 12.5s linear infinite}
+@keyframes a24{0%{opacity:0}38.88%{opacity:0}40.48%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a24{animation:a24 12.5s linear infinite}
+@keyframes a25{0%{stroke-dashoffset:75.24752475247524}40%{stroke-dashoffset:75.24752475247524}45.6%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:75.24752475247524}100%{stroke-dashoffset:75.24752475247524}}.a25{animation:a25 12.5s linear infinite}
+@keyframes a26{0%{opacity:0}44.8%{opacity:0}46.4%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a26{animation:a26 12.5s linear infinite}
+@keyframes a27{0%{stroke-dashoffset:400}41.44%{stroke-dashoffset:400}47.04%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:400}100%{stroke-dashoffset:400}}.a27{animation:a27 12.5s linear infinite}
+@keyframes a28{0%{opacity:0}46.24%{opacity:0}47.84%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a28{animation:a28 12.5s linear infinite}
+@keyframes a29{0%{stroke-dashoffset:392.0792079207921}42.88%{stroke-dashoffset:392.0792079207921}48.48%{stroke-dashoffset:0}95.2%{stroke-dashoffset:0}99.2%{stroke-dashoffset:392.0792079207921}100%{stroke-dashoffset:392.0792079207921}}.a29{animation:a29 12.5s linear infinite}
+@keyframes a30{0%{opacity:0}47.68%{opacity:0}49.28%{opacity:1}95.2%{opacity:1}98.4%{opacity:0}100%{opacity:0}}.a30{animation:a30 12.5s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="600" height="736" rx="14" fill="#0f172a"/>
+<text x="300" y="32" font-size="18" fill="#e2e8f0" text-anchor="middle" class="b">tsc -b versus Nx</text>
+<rect x="20" y="50" width="14" height="14" rx="3" fill="#34d399"/>
+<text x="40" y="62" font-size="13" fill="#e2e8f0" text-anchor="start">tsc -b</text>
+<rect x="106.4" y="50" width="14" height="14" rx="3" fill="#fbbf24"/>
+<text x="126.4" y="62" font-size="13" fill="#e2e8f0" text-anchor="start">Nx, default inputs</text>
+<rect x="281.6" y="50" width="14" height="14" rx="3" fill="#a78bfa"/>
+<text x="301.6" y="62" font-size="13" fill="#e2e8f0" text-anchor="start">Nx, .d.ts inputs</text>
+<text x="20" y="98" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">Cold, no cache</text>
+<line class="a1" x1="20" y1="117" x2="161.75654853620955" y2="117" stroke="#34d399" stroke-width="18" stroke-dasharray="141.75654853620955" stroke-dashoffset="0"/>
+<g class="a2" opacity="1"><text x="169.75654853620955" y="122" font-size="13" fill="#34d399" text-anchor="start">2.3 s</text></g>
+<line class="a3" x1="20" y1="143" x2="389.79969183359015" y2="143" stroke="#fbbf24" stroke-width="18" stroke-dasharray="369.79969183359015" stroke-dashoffset="0"/>
+<g class="a4" opacity="1"><text x="397.79969183359015" y="148" font-size="13" fill="#e2e8f0" text-anchor="start">6 s  (2.6× the first)</text></g>
+<line class="a5" x1="20" y1="169" x2="420" y2="169" stroke="#a78bfa" stroke-width="18" stroke-dasharray="400" stroke-dashoffset="0"/>
+<g class="a6" opacity="1"><text x="428" y="174" font-size="13" fill="#e2e8f0" text-anchor="start">6.49 s  (2.8× the first)</text></g>
+<text x="20" y="220" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">Nothing changed (Nx daemon on)</text>
+<line class="a7" x1="20" y1="239" x2="77.14285714285714" y2="239" stroke="#34d399" stroke-width="18" stroke-dasharray="57.14285714285714" stroke-dashoffset="0"/>
+<g class="a8" opacity="1"><text x="85.14285714285714" y="244" font-size="13" fill="#34d399" text-anchor="start">0.09 s</text></g>
+<line class="a9" x1="20" y1="265" x2="400.9523809523809" y2="265" stroke="#fbbf24" stroke-width="18" stroke-dasharray="380.9523809523809" stroke-dashoffset="0"/>
+<g class="a10" opacity="1"><text x="408.9523809523809" y="270" font-size="13" fill="#e2e8f0" text-anchor="start">0.6 s  (6.7× the first)</text></g>
+<line class="a11" x1="20" y1="291" x2="420" y2="291" stroke="#a78bfa" stroke-width="18" stroke-dasharray="400" stroke-dashoffset="0"/>
+<g class="a12" opacity="1"><text x="428" y="296" font-size="13" fill="#e2e8f0" text-anchor="start">0.63 s  (7.0× the first)</text></g>
+<text x="20" y="342" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">Body change at the bottom of the graph</text>
+<line class="a13" x1="20" y1="361" x2="42.75449101796407" y2="361" stroke="#34d399" stroke-width="18" stroke-dasharray="22.754491017964074" stroke-dashoffset="0"/>
+<g class="a14" opacity="1"><text x="50.75449101796407" y="366" font-size="13" fill="#34d399" text-anchor="start">0.19 s</text></g>
+<line class="a15" x1="20" y1="387" x2="420" y2="387" stroke="#fbbf24" stroke-width="18" stroke-dasharray="400" stroke-dashoffset="0"/>
+<g class="a16" opacity="1"><text x="428" y="392" font-size="13" fill="#e2e8f0" text-anchor="start">3.34 s  (18× the first)</text></g>
+<line class="a17" x1="20" y1="413" x2="151.7365269461078" y2="413" stroke="#a78bfa" stroke-width="18" stroke-dasharray="131.7365269461078" stroke-dashoffset="0"/>
+<g class="a18" opacity="1"><text x="159.7365269461078" y="418" font-size="13" fill="#e2e8f0" text-anchor="start">1.1 s  (5.8× the first)</text></g>
+<text x="20" y="464" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">API change at the bottom of the graph</text>
+<line class="a19" x1="20" y1="483" x2="51.067961165048544" y2="483" stroke="#34d399" stroke-width="18" stroke-dasharray="31.067961165048548" stroke-dashoffset="0"/>
+<g class="a20" opacity="1"><text x="59.067961165048544" y="488" font-size="13" fill="#34d399" text-anchor="start">0.24 s</text></g>
+<line class="a21" x1="20" y1="509" x2="420" y2="509" stroke="#fbbf24" stroke-width="18" stroke-dasharray="400" stroke-dashoffset="0"/>
+<g class="a22" opacity="1"><text x="428" y="514" font-size="13" fill="#e2e8f0" text-anchor="start">3.09 s  (13× the first)</text></g>
+<line class="a23" x1="20" y1="535" x2="207.70226537216828" y2="535" stroke="#a78bfa" stroke-width="18" stroke-dasharray="187.70226537216828" stroke-dashoffset="0"/>
+<g class="a24" opacity="1"><text x="215.70226537216828" y="540" font-size="13" fill="#e2e8f0" text-anchor="start">1.45 s  (6.0× the first)</text></g>
+<text x="20" y="586" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">Change at the top of the graph</text>
+<line class="a25" x1="20" y1="605" x2="95.24752475247524" y2="605" stroke="#34d399" stroke-width="18" stroke-dasharray="75.24752475247524" stroke-dashoffset="0"/>
+<g class="a26" opacity="1"><text x="103.24752475247524" y="610" font-size="13" fill="#34d399" text-anchor="start">0.19 s</text></g>
+<line class="a27" x1="20" y1="631" x2="420" y2="631" stroke="#fbbf24" stroke-width="18" stroke-dasharray="400" stroke-dashoffset="0"/>
+<g class="a28" opacity="1"><text x="428" y="636" font-size="13" fill="#e2e8f0" text-anchor="start">1.01 s  (5.3× the first)</text></g>
+<line class="a29" x1="20" y1="657" x2="412.0792079207921" y2="657" stroke="#a78bfa" stroke-width="18" stroke-dasharray="392.0792079207921" stroke-dashoffset="0"/>
+<g class="a30" opacity="1"><text x="420.0792079207921" y="662" font-size="13" fill="#e2e8f0" text-anchor="start">0.99 s  (5.2× the first)</text></g>
+<text x="300" y="710" font-size="12" fill="#94a3b8" text-anchor="middle">Nx 24.0.1, TS 7.0.2, 4 cores, median of 3, Node 22 in the sandbox.</text>
+<text x="300" y="726" font-size="12" fill="#94a3b8" text-anchor="middle">Each row is scaled to its own longest bar.</text>
+</svg>

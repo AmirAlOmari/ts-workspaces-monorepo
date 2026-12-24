@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="600" height="700" role="img" aria-labelledby="t d">
+<title id="t">How import "@acme/core" resolves</title>
+<desc id="d">A workspace import follows the node_modules symlink to the package, then the exports conditions in order. tsc -b and the editor match the @acme/source condition, Node without flags falls through to default (dist/index.js), and Node with --conditions or Vitest match @acme/source.</desc>
+<style>
+text{font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;fill:#e2e8f0}
+.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace}
+.b{font-weight:700}
+@keyframes a1{0%{fill:#1e293b;stroke:#475569;opacity:1}14.167%{fill:#1e293b;stroke:#475569;opacity:1}15.417%{fill:#273449;stroke:#60a5fa;opacity:1}23.333%{fill:#273449;stroke:#60a5fa;opacity:1}24.583%{fill:#1e293b;stroke:#475569;opacity:1}39.167%{fill:#1e293b;stroke:#475569;opacity:1}40.417%{fill:#273449;stroke:#60a5fa;opacity:1}48.333%{fill:#273449;stroke:#60a5fa;opacity:1}49.583%{fill:#1e293b;stroke:#475569;opacity:1}60.833%{fill:#1e293b;stroke:#475569;opacity:1}62.083%{fill:#1e293b;stroke:#475569;opacity:0.35}73.333%{fill:#1e293b;stroke:#475569;opacity:0.35}74.583%{fill:#1e293b;stroke:#475569;opacity:1}89.167%{fill:#1e293b;stroke:#475569;opacity:1}90.417%{fill:#273449;stroke:#60a5fa;opacity:1}98.333%{fill:#273449;stroke:#60a5fa;opacity:1}99.583%{fill:#1e293b;stroke:#475569;opacity:1}100%{fill:#1e293b;stroke:#475569;opacity:1}}.a1{animation:a1 24s linear infinite}
+@keyframes a2{0%{fill:#1e293b;stroke:#475569;opacity:1}62.083%{fill:#1e293b;stroke:#475569;opacity:1}63.333%{fill:#1e293b;stroke:#475569;opacity:0.35}73.333%{fill:#1e293b;stroke:#475569;opacity:0.35}74.583%{fill:#1e293b;stroke:#475569;opacity:1}100%{fill:#1e293b;stroke:#475569;opacity:1}}.a2{animation:a2 24s linear infinite}
+@keyframes a3{0%{fill:#1e293b;stroke:#475569;opacity:1}64.167%{fill:#1e293b;stroke:#475569;opacity:1}65.417%{fill:#273449;stroke:#34d399;opacity:1}73.333%{fill:#273449;stroke:#34d399;opacity:1}74.583%{fill:#1e293b;stroke:#475569;opacity:1}100%{fill:#1e293b;stroke:#475569;opacity:1}}.a3{animation:a3 24s linear infinite}
+@keyframes a4{0%{fill:#1e293b;stroke:#475569}0.833%{fill:#1e293b;stroke:#475569}2.083%{fill:#273449;stroke:#fbbf24}23.333%{fill:#273449;stroke:#fbbf24}24.583%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a4{animation:a4 24s linear infinite}
+@keyframes a5{0%{fill:#1e293b;stroke:#475569}25.833%{fill:#1e293b;stroke:#475569}27.083%{fill:#273449;stroke:#fbbf24}48.333%{fill:#273449;stroke:#fbbf24}49.583%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a5{animation:a5 24s linear infinite}
+@keyframes a6{0%{fill:#1e293b;stroke:#475569}50.833%{fill:#1e293b;stroke:#475569}52.083%{fill:#273449;stroke:#fbbf24}73.333%{fill:#273449;stroke:#fbbf24}74.583%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a6{animation:a6 24s linear infinite}
+@keyframes a7{0%{fill:#1e293b;stroke:#475569}75.833%{fill:#1e293b;stroke:#475569}77.083%{fill:#273449;stroke:#fbbf24}98.333%{fill:#273449;stroke:#fbbf24}99.583%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a7{animation:a7 24s linear infinite}
+@keyframes a8{0%{transform:translate(300px,86px)}0%{transform:translate(300px,86px)}2.083%{transform:translate(300px,86px)}2.083%{transform:translate(300px,86px)}4.583%{transform:translate(300px,166px)}4.583%{transform:translate(300px,166px)}7.083%{transform:translate(300px,246px)}7.083%{transform:translate(300px,246px)}9.167%{transform:translate(40px,246px)}9.167%{transform:translate(40px,246px)}10.833%{transform:translate(40px,316px)}10.833%{transform:translate(40px,316px)}12.5%{transform:translate(50px,316px)}100%{transform:translate(50px,316px)}}.a8{animation:a8 24s linear infinite}
+@keyframes a9{0%{opacity:0}0.417%{opacity:0}1.25%{opacity:1}22.917%{opacity:1}24.167%{opacity:0}100%{opacity:0}}.a9{animation:a9 24s linear infinite}
+@keyframes a10{0%{transform:translate(300px,86px)}25%{transform:translate(300px,86px)}27.083%{transform:translate(300px,86px)}27.083%{transform:translate(300px,86px)}29.583%{transform:translate(300px,166px)}29.583%{transform:translate(300px,166px)}32.083%{transform:translate(300px,246px)}32.083%{transform:translate(300px,246px)}34.167%{transform:translate(40px,246px)}34.167%{transform:translate(40px,246px)}35.833%{transform:translate(40px,316px)}35.833%{transform:translate(40px,316px)}37.5%{transform:translate(50px,316px)}100%{transform:translate(50px,316px)}}.a10{animation:a10 24s linear infinite}
+@keyframes a11{0%{opacity:0}25.417%{opacity:0}26.25%{opacity:1}47.917%{opacity:1}49.167%{opacity:0}100%{opacity:0}}.a11{animation:a11 24s linear infinite}
+@keyframes a12{0%{transform:translate(300px,86px)}50%{transform:translate(300px,86px)}52.083%{transform:translate(300px,86px)}52.083%{transform:translate(300px,86px)}54.583%{transform:translate(300px,166px)}54.583%{transform:translate(300px,166px)}57.083%{transform:translate(300px,246px)}57.083%{transform:translate(300px,246px)}59.167%{transform:translate(40px,246px)}59.167%{transform:translate(40px,246px)}60.833%{transform:translate(40px,316px)}60.833%{transform:translate(40px,316px)}62.083%{transform:translate(40px,364px)}62.083%{transform:translate(40px,364px)}63.333%{transform:translate(40px,412px)}63.333%{transform:translate(40px,412px)}65%{transform:translate(50px,412px)}100%{transform:translate(50px,412px)}}.a12{animation:a12 24s linear infinite}
+@keyframes a13{0%{opacity:0}50.417%{opacity:0}51.25%{opacity:1}72.917%{opacity:1}74.167%{opacity:0}100%{opacity:0}}.a13{animation:a13 24s linear infinite}
+@keyframes a14{0%{transform:translate(300px,86px)}75%{transform:translate(300px,86px)}77.083%{transform:translate(300px,86px)}77.083%{transform:translate(300px,86px)}79.583%{transform:translate(300px,166px)}79.583%{transform:translate(300px,166px)}82.083%{transform:translate(300px,246px)}82.083%{transform:translate(300px,246px)}84.167%{transform:translate(40px,246px)}84.167%{transform:translate(40px,246px)}85.833%{transform:translate(40px,316px)}85.833%{transform:translate(40px,316px)}87.5%{transform:translate(50px,316px)}100%{transform:translate(50px,316px)}}.a14{animation:a14 24s linear infinite}
+@keyframes a15{0%{opacity:0}75.417%{opacity:0}76.25%{opacity:1}97.917%{opacity:1}99.167%{opacity:0}100%{opacity:0}}.a15{animation:a15 24s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="600" height="700" rx="14" fill="#0f172a"/>
+<text x="300" y="34" font-size="18" fill="#e2e8f0" text-anchor="middle" class="b">One import, four consumers</text>
+<rect x="20" y="58" width="560" height="56" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<text x="36" y="80" font-size="12" fill="#94a3b8" text-anchor="start">packages/utils/src/index.ts</text>
+<text x="36" y="102" font-size="15" fill="#e2e8f0" text-anchor="start" class="m">import { add } from "@acme/core"</text>
+<g ><line x1="300" y1="114" x2="300" y2="130" stroke="#475569" stroke-width="2"/><polygon points="300,138 295.2,130 304.8,130" fill="#475569"/></g>
+<rect x="20" y="138" width="560" height="56" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<text x="36" y="160" font-size="12" fill="#94a3b8" text-anchor="start">1  node_modules lookup (pnpm symlink)</text>
+<text x="36" y="182" font-size="14" fill="#e2e8f0" text-anchor="start" class="m">utils/node_modules/@acme/core → packages/core</text>
+<g ><line x1="300" y1="194" x2="300" y2="210" stroke="#475569" stroke-width="2"/><polygon points="300,218 295.2,210 304.8,210" fill="#475569"/></g>
+<rect x="20" y="218" width="560" height="56" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<text x="36" y="240" font-size="12" fill="#94a3b8" text-anchor="start">2  package.json of the target, field "exports"</text>
+<text x="36" y="262" font-size="14" fill="#e2e8f0" text-anchor="start">conditions are tried top to bottom, first match wins</text>
+<rect x="60" y="296" width="520" height="40" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2" class="a1"/>
+<line x1="40" y1="274" x2="40" y2="316" stroke="#475569" stroke-width="2"/>
+<g ><line x1="40" y1="316" x2="54" y2="316" stroke="#475569" stroke-width="2"/><polygon points="60,316 54,319.6 54,312.4" fill="#475569"/></g>
+<text x="76" y="322" font-size="14" fill="#60a5fa" text-anchor="start" class="m">"@acme/source"</text>
+<text x="210" y="322" font-size="14" fill="#e2e8f0" text-anchor="start" class="m">→ ./src/index.ts</text>
+<rect x="60" y="344" width="520" height="40" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2" class="a2"/>
+<line x1="40" y1="274" x2="40" y2="364" stroke="#475569" stroke-width="2"/>
+<g ><line x1="40" y1="364" x2="54" y2="364" stroke="#475569" stroke-width="2"/><polygon points="60,364 54,367.6 54,360.4" fill="#475569"/></g>
+<text x="76" y="370" font-size="14" fill="#a78bfa" text-anchor="start" class="m">"types"</text>
+<text x="210" y="370" font-size="14" fill="#e2e8f0" text-anchor="start" class="m">→ ./dist/index.d.ts</text>
+<rect x="60" y="392" width="520" height="40" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2" class="a3"/>
+<line x1="40" y1="274" x2="40" y2="412" stroke="#475569" stroke-width="2"/>
+<g ><line x1="40" y1="412" x2="54" y2="412" stroke="#475569" stroke-width="2"/><polygon points="60,412 54,415.6 54,408.4" fill="#475569"/></g>
+<text x="76" y="418" font-size="14" fill="#34d399" text-anchor="start" class="m">"default"</text>
+<text x="210" y="418" font-size="14" fill="#e2e8f0" text-anchor="start" class="m">→ ./dist/index.js</text>
+<text x="300" y="462" font-size="15" fill="#94a3b8" text-anchor="middle" class="b">Who lands where</text>
+<rect x="20" y="474" width="560" height="46" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5" class="a4"/>
+<text x="32" y="493" font-size="13" fill="#fbbf24" text-anchor="start" class="m">tsc -b</text>
+<text x="32" y="512" font-size="13" fill="#94a3b8" text-anchor="start">src belongs to a referenced project, so tsc reads dist/index.d.ts</text>
+<rect x="20" y="528" width="560" height="46" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5" class="a5"/>
+<text x="32" y="547" font-size="13" fill="#fbbf24" text-anchor="start" class="m">Editor (live-source)</text>
+<text x="32" y="566" font-size="13" fill="#94a3b8" text-anchor="start">reads src directly: edits show without a build</text>
+<rect x="20" y="582" width="560" height="46" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5" class="a6"/>
+<text x="32" y="601" font-size="13" fill="#fbbf24" text-anchor="start" class="m">node dist/index.js (no flags)</text>
+<text x="32" y="620" font-size="13" fill="#94a3b8" text-anchor="start">condition off, "types" is TypeScript-only: runs dist/index.js</text>
+<rect x="20" y="636" width="560" height="46" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5" class="a7"/>
+<text x="32" y="655" font-size="13" fill="#fbbf24" text-anchor="start" class="m">node --conditions=@acme/source, Vitest</text>
+<text x="32" y="674" font-size="13" fill="#94a3b8" text-anchor="start">runs src/index.ts directly, no build</text>
+<g class="a9" opacity="0"><g class="a8"><circle r="8" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/></g></g>
+<g class="a11" opacity="0"><g class="a10"><circle r="8" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/></g></g>
+<g class="a13" opacity="0"><g class="a12"><circle r="8" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/></g></g>
+<g class="a15" opacity="0"><g class="a14"><circle r="8" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/></g></g>
+</svg>
