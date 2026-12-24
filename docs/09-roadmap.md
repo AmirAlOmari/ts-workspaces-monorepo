@@ -5,15 +5,18 @@ Prev: [8. Template](08-bootstrap.md) · Next: [10. Nx](10-nx.md) · Index: [book
 ## Not verified yet
 
 - GitLab CI on a real instance: caches, artifacts, `parallel: matrix` for TS 6.
-- GitHub Actions cross-run cache restore.
+- GitHub Actions cross-run cache restore (the local behaviour it relies on is verified: [6](06-ci.md#fresh-checkout-and-the-compiler-version)).
 - TS 6 language server and VS Code with the TS 7 server.
-- `rewriteRelativeImportExtensions` for production sources that use relative imports ([3](03-pnpm.md#source-files-node-can-run)).
 - `tsc -b --builders`/`--checkers` on wider graphs than the 4-core benchmark.
 - Overlap between Oxlint and ESLint rules if a rule is missing.
-- Alias recipes for Vite and Vitest apps when `paths` is already in use ([11](11-aliases.md)); Oxlint's type-aware pass on files that use `#` specifiers.
-- Whether `utils` rebuilds when only a type re-exported from deep in the graph changes ([2](02-typescript.md#early-cutoff)).
-- Node's refusal to strip types inside `node_modules`, and TS 6 behaviour of `baseUrl` ([11](11-aliases.md), [12](12-life-of-a-command.md)).
-- Behaviour after switching the TypeScript version on a restored build cache ([13](13-troubleshooting.md)).
+- Alias recipes for bundlers other than Vitest, and `imports` entries that map to another package ([11](11-aliases.md)).
+- Nx's re-export caveat ([10](10-nx.md)); `tsc -b` itself is verified safe.
+- Node 24 for the type-stripping and `node_modules` findings (checked on Node 22.24, [12](12-life-of-a-command.md)).
+- How GitHub draws the Mermaid diagrams: the nine blocks are recognised as Mermaid by GitHub and parse with Mermaid 11 locally, but the drawing happens in a frame the sandbox could not load.
+
+## Verified since the first version
+
+Moved out of this list after being run: re-exports and early cutoff, relative `.ts` imports in production sources, TS 6 fresh-checkout behaviour, TS version switching on a restored cache, Node refusing type stripping in `node_modules`, `baseUrl` on TS 6 (TS5101) and 7 (TS5102), Vitest and Oxlint with `paths` and `#` imports.
 
 ## Ideas to add
 
@@ -22,7 +25,8 @@ Prev: [8. Template](08-bootstrap.md) · Next: [10. Nx](10-nx.md) · Index: [book
 - Package publishing (changesets or similar) and bundling for libraries that ship.
 - A second, non-library demo app (HTTP service) and a browser demo for Vitest DOM mode.
 - Task caching beyond `tsc -b`: see [10](10-nx.md); Nx for Vitest/lint/codegen targets, Bazel later.
-- More animated explainers: a pnpm install walk-through, and a CI cache hit/miss timeline once the GitLab runner is measured ([6](06-ci.md)).
+- A CI cache hit/miss timeline measured on the real GitLab runner ([6](06-ci.md)).
+- Propagation measurements for other shapes (wide, tall, with a hub package) using `bench/propagation.mjs`.
 - Pre-commit hook running `pnpm fmt:check` and `pnpm lint`.
 
 Return to the [index](README.md).

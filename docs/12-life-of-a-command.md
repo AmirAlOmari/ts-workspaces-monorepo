@@ -98,7 +98,9 @@ flowchart LR
 
 Both were run for this book with the demo packages and print the same result, `{ x: 2, y: 4 }`. On a checkout with no `dist`, running the source **without** the flag fails with `ERR_MODULE_NOT_FOUND ... @acme/utils/dist/index.js`, because the imports resolve through `default`; and running `dist` without a build fails because the file does not exist. The `exports` order is the whole mechanism.
 
-The source run works through symlinks because Node resolves a symlink to its real path (`packages/utils/src/index.ts`), which is outside any `node_modules` directory. Node's documentation says type stripping is not applied to files inside `node_modules`; that rule was **not tested** here.
+The source run works through symlinks because Node resolves a symlink to its real path (`packages/utils/src/index.ts`), which is outside any `node_modules` directory. Node refuses to strip types for files that really live inside `node_modules`: a `.ts` file copied into `node_modules/foo/` failed with `ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING` (Node 22.24; not re-checked on Node 24). That is why workspace links work and a published TypeScript-only package would not.
+
+![A workspace symlink resolves to a real path outside node_modules and runs; a copied file inside node_modules is refused.](assets/type-stripping.svg)
 
 ## Which command when
 

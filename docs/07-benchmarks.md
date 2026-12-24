@@ -12,6 +12,17 @@ node bench/run.mjs /tmp/bench-repo --runs 3 --pnpm10 "$(command -v pnpm10)"   # 
 
 Setup: 40 packages, 1,720 files, 5 dependency layers, 4 cores, 16 GiB, warm store, median of 3.
 
+## Propagation measurement
+
+`bench/propagation.mjs` answers a different question from the timing runs: after an edit in one package, which projects does `tsc -b` rebuild? It builds the generated repo, edits `pkg-000` (a body-only edit, then a signature change), and reads the `tsc -b --verbose` log. Result on the 40-package graph is in [2](02-typescript.md#how-far-an-edit-travels) and in `bench/propagation.json`; the diagram is generated from that file.
+
+```sh
+node bench/gen.mjs /tmp/bench-repo --packages 40 --files 40 --layers 5
+(cd /tmp/bench-repo && pnpm install && pnpm sync-refs)
+node bench/propagation.mjs /tmp/bench-repo > bench/propagation.json
+node docs/diagrams/build.mjs propagation
+```
+
 ## Caveats
 
 - ESLint and Prettier exit 1 against generated code; timing is a fair scan time, not a clean-pass time.

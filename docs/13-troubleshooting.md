@@ -70,6 +70,16 @@ packages/utils/src/bad.ts(1,17): error TS6307: File '.../packages/core/extra.ts'
 
 **Fix.** `pnpm sync-refs` (declare the dependency as `workspace:*` first). CI's `sync-refs --check` is the safety net. Background in [page 2](02-typescript.md#what-a-missing-reference-does).
 
+## TS2307 after removing a dependency
+
+```text
+packages/utils/src/index.ts(1,33): error TS2307: Cannot find module '@acme/core' or its corresponding type declarations.
+```
+
+**Cause.** The `workspace:*` entry was removed (and `pnpm install` dropped the symlink) while the code still imports the package.
+
+**Fix.** Restore the dependency or remove the import; then `pnpm sync-refs`.
+
 ## `pnpm typecheck` fails on `sync-refs --check`
 
 **Cause.** A `workspace:*` dependency was added or removed and the `references` were not regenerated. The check exits 1 and names the files that would change.
@@ -99,7 +109,10 @@ Vitest transforms sources, Node does not. A test can pass on code Node rejects. 
 ## Not reproduced here
 
 - The editor shows errors that `tsc -b` does not, or the reverse. Likely causes are boundary mode with a stopped `pnpm dev`, or a stale TypeScript server; restart the server first. The TS 6 server and the VS Code TS 7 server are **to verify** ([roadmap](09-roadmap.md)).
-- Behaviour after switching the TypeScript version without cleaning (CI swaps the compiler in a job with a restored cache): **to verify**.
+
+## Everything rebuilds after switching TypeScript versions
+
+Not an error: `tsbuildinfo` records the compiler version, so 6.0.3 over 7.0.2 outputs (and the reverse) rebuilds every project; `tsc -b --verbose` says `output for it was generated with version '7.0.2' that differs with current version '6.0.3'`. Keep one build cache per version ([6](06-ci.md#fresh-checkout-and-the-compiler-version)).
 
 ## The debugging toolbox
 

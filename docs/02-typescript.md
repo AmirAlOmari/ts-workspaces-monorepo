@@ -57,7 +57,31 @@ Building project 'apps/cli/tsconfig.json'...
 
 ![Edit 1 changes a body: core rebuilds, its .d.ts hash is unchanged, utils and cli are skipped. Edit 2 changes a signature: the hash changes and both dependents rebuild.](assets/early-cutoff.svg)
 
-The hashes in the animation (`a1f3`, `9c04`) are made up to show the idea; the log lines are not. A dependent reacts to the `.d.ts` of the projects it **directly** references, which is why `cli` also rebuilt: it references `core` itself, not only through `utils`. Whether `utils` rebuilds when only a _re-exported_ type changes deeper down was not tested here (**to verify**).
+The hashes in the animation (`a1f3`, `9c04`) are made up to show the idea; the log lines are not. A dependent reacts to the `.d.ts` files that are part of its own program, and that is not limited to the projects it references: see the next section. Here `cli` rebuilt because it imports `core` itself, not only through `utils`.
+
+### Re-exports and distance
+
+Does a package that only re-exports another's types hide a change from its own dependants? Checked with a scratch package `mid` containing `export * from "@acme/core"` (its emitted `index.d.ts` is that single line, so it never changes) and an app that references `mid` **only**:
+
+- Body-only edit in `core`: `mid` is "up to date with .d.ts files from its dependencies" and the app is not even touched.
+- Edit that adds a required field to `Point`: `mid` and the app are both rebuilt, with the log line `out of date because output … is older than input 'packages/core/dist/index.d.ts'`, and the app's compile error (`TS2741: Property 'z' is missing`) is reported.
+
+So with `tsc -b` a re-export does not leave a stale result: `core`'s `.d.ts` is read into the app's program through `mid`, and a change to it makes the app out of date. (The Nx page has a related caveat that is about Nx's input hashing, not about `tsc -b`.)
+
+![app references mid only; mid re-exports core. A body edit stops at core; a type edit rebuilds mid and app and reports the error.](assets/transitive.svg)
+
+### How far an edit travels
+
+The same behaviour on the 40-package benchmark graph, measured by `bench/propagation.mjs` from `tsc -b --verbose` output (edit in `pkg-000`, a layer-0 package with two direct dependants):
+
+![40 packages in 5 layers: cold build wave, a body edit rebuilding 1 project, an API edit rebuilding 3.](assets/propagation.svg)
+
+| Edit in `pkg-000`                                   | Rebuilt | Timestamps only | Untouched |
+| --------------------------------------------------- | ------: | --------------: | --------: |
+| Body of an exported function                        |       1 |               2 |        37 |
+| Signature of that function (new optional parameter) |       3 |               3 |        34 |
+
+An API change rebuilds the package and its direct dependants; their own `.d.ts` files did not change, so the ripple stops one step further down. The raw data is `bench/propagation.json`.
 
 ## Incremental caching
 
@@ -87,7 +111,7 @@ TypeScript 7 only: `tsc -b --builders N` builds independent projects in parallel
 - **Live-source (default).** The language server follows references to dependency sources, so go-to-definition and unsaved edits propagate across packages.
 - **Boundary mode.** Set `"disableSourceOfProjectReferenceRedirect": true` in `tsconfig.base.json` and keep `pnpm dev` running. The editor reads only `.d.ts`; go-to-definition still reaches sources through `declarationMap`, but changes show after the watch rebuild. Use it when an editor slows down on a large graph.
 
-TS 6 language server and VS Code with the TS 7 server: **to verify**.
+TS 6 language server and VS Code with the TS 7 server: **to verify** (editors cannot be driven from the sandbox this book was written in).
 
 ## Tests and the build
 

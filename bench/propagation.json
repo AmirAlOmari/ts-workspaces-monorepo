@@ -1,0 +1,296 @@
+{
+  "edit": "pkg-000",
+  "packages": 40,
+  "nodes": [
+    {
+      "id": "pkg-000",
+      "deps": [],
+      "layer": 0
+    },
+    {
+      "id": "pkg-001",
+      "deps": [],
+      "layer": 0
+    },
+    {
+      "id": "pkg-002",
+      "deps": [],
+      "layer": 0
+    },
+    {
+      "id": "pkg-003",
+      "deps": [],
+      "layer": 0
+    },
+    {
+      "id": "pkg-004",
+      "deps": [],
+      "layer": 0
+    },
+    {
+      "id": "pkg-005",
+      "deps": [],
+      "layer": 0
+    },
+    {
+      "id": "pkg-006",
+      "deps": [],
+      "layer": 0
+    },
+    {
+      "id": "pkg-007",
+      "deps": [],
+      "layer": 0
+    },
+    {
+      "id": "pkg-008",
+      "deps": ["pkg-000", "pkg-003"],
+      "layer": 1
+    },
+    {
+      "id": "pkg-009",
+      "deps": ["pkg-001", "pkg-004"],
+      "layer": 1
+    },
+    {
+      "id": "pkg-010",
+      "deps": ["pkg-002", "pkg-005"],
+      "layer": 1
+    },
+    {
+      "id": "pkg-011",
+      "deps": ["pkg-003", "pkg-006"],
+      "layer": 1
+    },
+    {
+      "id": "pkg-012",
+      "deps": ["pkg-004", "pkg-007"],
+      "layer": 1
+    },
+    {
+      "id": "pkg-013",
+      "deps": ["pkg-005", "pkg-000"],
+      "layer": 1
+    },
+    {
+      "id": "pkg-014",
+      "deps": ["pkg-006", "pkg-001"],
+      "layer": 1
+    },
+    {
+      "id": "pkg-015",
+      "deps": ["pkg-007", "pkg-002"],
+      "layer": 1
+    },
+    {
+      "id": "pkg-016",
+      "deps": ["pkg-008", "pkg-011"],
+      "layer": 2
+    },
+    {
+      "id": "pkg-017",
+      "deps": ["pkg-009", "pkg-012"],
+      "layer": 2
+    },
+    {
+      "id": "pkg-018",
+      "deps": ["pkg-010", "pkg-013"],
+      "layer": 2
+    },
+    {
+      "id": "pkg-019",
+      "deps": ["pkg-011", "pkg-014"],
+      "layer": 2
+    },
+    {
+      "id": "pkg-020",
+      "deps": ["pkg-012", "pkg-015"],
+      "layer": 2
+    },
+    {
+      "id": "pkg-021",
+      "deps": ["pkg-013", "pkg-008"],
+      "layer": 2
+    },
+    {
+      "id": "pkg-022",
+      "deps": ["pkg-014", "pkg-009"],
+      "layer": 2
+    },
+    {
+      "id": "pkg-023",
+      "deps": ["pkg-015", "pkg-010"],
+      "layer": 2
+    },
+    {
+      "id": "pkg-024",
+      "deps": ["pkg-016", "pkg-019"],
+      "layer": 3
+    },
+    {
+      "id": "pkg-025",
+      "deps": ["pkg-017", "pkg-020"],
+      "layer": 3
+    },
+    {
+      "id": "pkg-026",
+      "deps": ["pkg-018", "pkg-021"],
+      "layer": 3
+    },
+    {
+      "id": "pkg-027",
+      "deps": ["pkg-019", "pkg-022"],
+      "layer": 3
+    },
+    {
+      "id": "pkg-028",
+      "deps": ["pkg-020", "pkg-023"],
+      "layer": 3
+    },
+    {
+      "id": "pkg-029",
+      "deps": ["pkg-021", "pkg-016"],
+      "layer": 3
+    },
+    {
+      "id": "pkg-030",
+      "deps": ["pkg-022", "pkg-017"],
+      "layer": 3
+    },
+    {
+      "id": "pkg-031",
+      "deps": ["pkg-023", "pkg-018"],
+      "layer": 3
+    },
+    {
+      "id": "pkg-032",
+      "deps": ["pkg-024", "pkg-027"],
+      "layer": 4
+    },
+    {
+      "id": "pkg-033",
+      "deps": ["pkg-025", "pkg-028"],
+      "layer": 4
+    },
+    {
+      "id": "pkg-034",
+      "deps": ["pkg-026", "pkg-029"],
+      "layer": 4
+    },
+    {
+      "id": "pkg-035",
+      "deps": ["pkg-027", "pkg-030"],
+      "layer": 4
+    },
+    {
+      "id": "pkg-036",
+      "deps": ["pkg-028", "pkg-031"],
+      "layer": 4
+    },
+    {
+      "id": "pkg-037",
+      "deps": ["pkg-029", "pkg-024"],
+      "layer": 4
+    },
+    {
+      "id": "pkg-038",
+      "deps": ["pkg-030", "pkg-025"],
+      "layer": 4
+    },
+    {
+      "id": "pkg-039",
+      "deps": ["pkg-031", "pkg-026"],
+      "layer": 4
+    }
+  ],
+  "scenarios": {
+    "body": {
+      "rebuilt": ["pkg-000"],
+      "touched": ["pkg-008", "pkg-013"],
+      "skipped": [
+        "pkg-001",
+        "pkg-002",
+        "pkg-003",
+        "pkg-004",
+        "pkg-005",
+        "pkg-006",
+        "pkg-007",
+        "pkg-008",
+        "pkg-009",
+        "pkg-010",
+        "pkg-011",
+        "pkg-012",
+        "pkg-013",
+        "pkg-014",
+        "pkg-015",
+        "pkg-016",
+        "pkg-017",
+        "pkg-018",
+        "pkg-019",
+        "pkg-020",
+        "pkg-021",
+        "pkg-022",
+        "pkg-023",
+        "pkg-024",
+        "pkg-025",
+        "pkg-026",
+        "pkg-027",
+        "pkg-028",
+        "pkg-029",
+        "pkg-030",
+        "pkg-031",
+        "pkg-032",
+        "pkg-033",
+        "pkg-034",
+        "pkg-035",
+        "pkg-036",
+        "pkg-037",
+        "pkg-038",
+        "pkg-039"
+      ]
+    },
+    "api": {
+      "rebuilt": ["pkg-000", "pkg-008", "pkg-013"],
+      "touched": ["pkg-016", "pkg-018", "pkg-021"],
+      "skipped": [
+        "pkg-001",
+        "pkg-002",
+        "pkg-003",
+        "pkg-004",
+        "pkg-005",
+        "pkg-006",
+        "pkg-007",
+        "pkg-009",
+        "pkg-010",
+        "pkg-011",
+        "pkg-012",
+        "pkg-014",
+        "pkg-015",
+        "pkg-016",
+        "pkg-017",
+        "pkg-018",
+        "pkg-019",
+        "pkg-020",
+        "pkg-021",
+        "pkg-022",
+        "pkg-023",
+        "pkg-024",
+        "pkg-025",
+        "pkg-026",
+        "pkg-027",
+        "pkg-028",
+        "pkg-029",
+        "pkg-030",
+        "pkg-031",
+        "pkg-032",
+        "pkg-033",
+        "pkg-034",
+        "pkg-035",
+        "pkg-036",
+        "pkg-037",
+        "pkg-038",
+        "pkg-039"
+      ]
+    }
+  }
+}

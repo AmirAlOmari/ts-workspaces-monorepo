@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" width="600" height="560" role="img" aria-labelledby="t d">
+<title id="t">Adding a package, step by step</title>
+<desc id="d">Create the folder with package.json and tsconfig.json, declare the workspace dependency, run pnpm install to create the symlink, run pnpm sync-refs to write the references, then pnpm check.</desc>
+<style>
+text{font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;fill:#e2e8f0}
+.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace}
+.b{font-weight:700}
+@keyframes a1{0%{fill:#1e293b;stroke:#475569}5.455%{fill:#1e293b;stroke:#475569}6.818%{fill:#273449;stroke:#fbbf24}15.455%{fill:#273449;stroke:#fbbf24}16.818%{fill:#1e293b;stroke:#34d399}96.364%{fill:#1e293b;stroke:#34d399}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a1{animation:a1 22s linear infinite}
+@keyframes a2{0%{opacity:0}15.455%{opacity:0}16.818%{opacity:1}96.364%{opacity:1}98.636%{opacity:0}100%{opacity:0}}.a2{animation:a2 22s linear infinite}
+@keyframes a3{0%{fill:#1e293b;stroke:#475569}20%{fill:#1e293b;stroke:#475569}21.364%{fill:#273449;stroke:#fbbf24}30%{fill:#273449;stroke:#fbbf24}31.364%{fill:#1e293b;stroke:#34d399}96.364%{fill:#1e293b;stroke:#34d399}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a3{animation:a3 22s linear infinite}
+@keyframes a4{0%{opacity:0}30%{opacity:0}31.364%{opacity:1}96.364%{opacity:1}98.636%{opacity:0}100%{opacity:0}}.a4{animation:a4 22s linear infinite}
+@keyframes a5{0%{fill:#1e293b;stroke:#475569}34.545%{fill:#1e293b;stroke:#475569}35.909%{fill:#273449;stroke:#fbbf24}44.545%{fill:#273449;stroke:#fbbf24}45.909%{fill:#1e293b;stroke:#34d399}96.364%{fill:#1e293b;stroke:#34d399}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a5{animation:a5 22s linear infinite}
+@keyframes a6{0%{opacity:0}44.545%{opacity:0}45.909%{opacity:1}96.364%{opacity:1}98.636%{opacity:0}100%{opacity:0}}.a6{animation:a6 22s linear infinite}
+@keyframes a7{0%{fill:#1e293b;stroke:#475569}49.091%{fill:#1e293b;stroke:#475569}50.455%{fill:#273449;stroke:#fbbf24}59.091%{fill:#273449;stroke:#fbbf24}60.455%{fill:#1e293b;stroke:#34d399}96.364%{fill:#1e293b;stroke:#34d399}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a7{animation:a7 22s linear infinite}
+@keyframes a8{0%{opacity:0}59.091%{opacity:0}60.455%{opacity:1}96.364%{opacity:1}98.636%{opacity:0}100%{opacity:0}}.a8{animation:a8 22s linear infinite}
+@keyframes a9{0%{fill:#1e293b;stroke:#475569}63.636%{fill:#1e293b;stroke:#475569}65%{fill:#273449;stroke:#fbbf24}73.636%{fill:#273449;stroke:#fbbf24}75%{fill:#1e293b;stroke:#34d399}96.364%{fill:#1e293b;stroke:#34d399}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a9{animation:a9 22s linear infinite}
+@keyframes a10{0%{opacity:0}73.636%{opacity:0}75%{opacity:1}96.364%{opacity:1}98.636%{opacity:0}100%{opacity:0}}.a10{animation:a10 22s linear infinite}
+@keyframes a11{0%{fill:#1e293b;stroke:#475569}78.182%{fill:#1e293b;stroke:#475569}79.545%{fill:#273449;stroke:#fbbf24}88.182%{fill:#273449;stroke:#fbbf24}89.545%{fill:#1e293b;stroke:#34d399}96.364%{fill:#1e293b;stroke:#34d399}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a11{animation:a11 22s linear infinite}
+@keyframes a12{0%{opacity:0}88.182%{opacity:0}89.545%{opacity:1}96.364%{opacity:1}98.636%{opacity:0}100%{opacity:0}}.a12{animation:a12 22s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="600" height="560" rx="14" fill="#0f172a"/>
+<text x="300" y="32" font-size="18" fill="#e2e8f0" text-anchor="middle" class="b">Add a package in six steps</text>
+<rect x="20" y="56" width="560" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.2" class="a1"/>
+<circle cx="52" cy="91" r="16" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+<text x="52" y="97" font-size="16" fill="#e2e8f0" text-anchor="middle" class="b">1</text>
+<g class="a2" opacity="1"><text x="52" y="98" font-size="20" fill="#34d399" text-anchor="middle" class="b">✓</text></g>
+<text x="82" y="84" font-size="15" fill="#e2e8f0" text-anchor="start" class="b">Create packages/mid with package.json</text>
+<text x="82" y="108" font-size="12" fill="#94a3b8" text-anchor="start" class="m">copy packages/core; keep the exports block</text>
+<text x="566" y="84" font-size="13" fill="#fbbf24" text-anchor="end" class="m">no command</text>
+<rect x="20" y="136" width="560" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.2" class="a3"/>
+<circle cx="52" cy="171" r="16" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+<text x="52" y="177" font-size="16" fill="#e2e8f0" text-anchor="middle" class="b">2</text>
+<g class="a4" opacity="1"><text x="52" y="178" font-size="20" fill="#34d399" text-anchor="middle" class="b">✓</text></g>
+<text x="82" y="164" font-size="15" fill="#e2e8f0" text-anchor="start" class="b">Add tsconfig.json</text>
+<text x="82" y="188" font-size="12" fill="#94a3b8" text-anchor="start" class="m">extends ../../tsconfig.base.json, rootDir "src", …</text>
+<text x="566" y="164" font-size="13" fill="#fbbf24" text-anchor="end" class="m">no command</text>
+<rect x="20" y="216" width="560" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.2" class="a5"/>
+<circle cx="52" cy="251" r="16" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+<text x="52" y="257" font-size="16" fill="#e2e8f0" text-anchor="middle" class="b">3</text>
+<g class="a6" opacity="1"><text x="52" y="258" font-size="20" fill="#34d399" text-anchor="middle" class="b">✓</text></g>
+<text x="82" y="244" font-size="15" fill="#e2e8f0" text-anchor="start" class="b">Declare dependencies</text>
+<text x="82" y="268" font-size="12" fill="#94a3b8" text-anchor="start" class="m">"@acme/core": "workspace:*"</text>
+<text x="566" y="244" font-size="13" fill="#fbbf24" text-anchor="end" class="m">edit package.json</text>
+<rect x="20" y="296" width="560" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.2" class="a7"/>
+<circle cx="52" cy="331" r="16" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+<text x="52" y="337" font-size="16" fill="#e2e8f0" text-anchor="middle" class="b">4</text>
+<g class="a8" opacity="1"><text x="52" y="338" font-size="20" fill="#34d399" text-anchor="middle" class="b">✓</text></g>
+<text x="82" y="324" font-size="15" fill="#e2e8f0" text-anchor="start" class="b">Link it</text>
+<text x="82" y="348" font-size="12" fill="#94a3b8" text-anchor="start" class="m">creates mid/node_modules/@acme/core</text>
+<text x="566" y="324" font-size="13" fill="#fbbf24" text-anchor="end" class="m">pnpm install</text>
+<rect x="20" y="376" width="560" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.2" class="a9"/>
+<circle cx="52" cy="411" r="16" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+<text x="52" y="417" font-size="16" fill="#e2e8f0" text-anchor="middle" class="b">5</text>
+<g class="a10" opacity="1"><text x="52" y="418" font-size="20" fill="#34d399" text-anchor="middle" class="b">✓</text></g>
+<text x="82" y="404" font-size="15" fill="#e2e8f0" text-anchor="start" class="b">Generate references</text>
+<text x="82" y="428" font-size="12" fill="#94a3b8" text-anchor="start" class="m">writes mid and root tsconfig references</text>
+<text x="566" y="404" font-size="13" fill="#fbbf24" text-anchor="end" class="m">pnpm sync-refs</text>
+<rect x="20" y="456" width="560" height="70" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.2" class="a11"/>
+<circle cx="52" cy="491" r="16" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+<text x="52" y="497" font-size="16" fill="#e2e8f0" text-anchor="middle" class="b">6</text>
+<g class="a12" opacity="1"><text x="52" y="498" font-size="20" fill="#34d399" text-anchor="middle" class="b">✓</text></g>
+<text x="82" y="484" font-size="15" fill="#e2e8f0" text-anchor="start" class="b">Prove it</text>
+<text x="82" y="508" font-size="12" fill="#94a3b8" text-anchor="start" class="m">build, lint, test, drift check</text>
+<text x="566" y="484" font-size="13" fill="#fbbf24" text-anchor="end" class="m">pnpm check</text>
+<text x="300" y="548" font-size="13" fill="#94a3b8" text-anchor="middle">Skip step 5 and pnpm typecheck fails on sync-refs --check.</text>
+</svg>
