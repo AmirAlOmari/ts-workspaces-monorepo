@@ -46,6 +46,8 @@ The decision was Amir's (2026-10-25). The measurements below were taken before i
 | Snapshots, DOM, fake timers | basic or none                                          | built in                    |
 | Coverage                    | never-loaded files are not reported                    | can include all files       |
 
+![Bar chart: node --test versus Vitest per file, for 40 files, and without isolation.](assets/chart-node-vs-vitest.svg)
+
 What `node --test` did well: zero dependencies, fastest start, and tests ran exactly the code Node runs. Its sharp edges: leaked handles hang a test file forever unless `--test-force-exit` is set, `--conditions` must be passed explicitly, and default discovery also picks up Vitest files.
 
 Rationale for one runner: a single mock/snapshot/watch story across all packages, and no split between `*.test.ts` and `*.spec.ts` conventions. The cost is a transform layer and slower start-up; if a pure-Node package ever needs the other trade, `node --test` can come back for that package alone, using the settings above.

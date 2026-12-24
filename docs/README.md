@@ -14,5 +14,19 @@ A reusable starting point for TypeScript projects: pnpm workspaces for linking, 
 | [8. Using this as a template](08-bootstrap.md)                      | Start a project, add a package, upgrade tools                              |
 | [9. Roadmap and open questions](09-roadmap.md)                      | What was not verified, what to add next                                    |
 | [10. `tsc -b` versus Nx](10-nx.md)                                  | Task runner and remote cache against project references, measured          |
+| [11. Path aliases versus workspace resolution](11-aliases.md)       | What `paths` does, what breaks, the `imports` recipe, with experiments     |
+| [12. Life of a command](12-life-of-a-command.md)                    | `install`, `build`, `typecheck`, `test` and a Node run, step by step       |
+| [13. Troubleshooting](13-troubleshooting.md)                        | Error codes and symptoms with reproduced causes and fixes                  |
+| [14. Glossary and cheat sheet](14-glossary.md)                      | Terms, commands, files, error codes on one page                            |
+
+## About the diagrams
+
+Most pages carry an animated diagram (`docs/assets/*.svg`) and some carry a Mermaid diagram. How they behave:
+
+- **Animated SVGs** are plain image files with CSS animation, no scripts, so they play inside GitHub and GitLab pages, in browsers and on phones (iOS Safari included). Each loops by itself; there is nothing to click.
+- **Reduced motion:** if your system asks for reduced motion the animation stops and the picture shows its final, fully labelled state. Every diagram is also described in the text around it.
+- **Mermaid blocks** are drawn by GitHub and GitLab. In a viewer that does not render Mermaid you see the source, which reads as a plain list of edges.
+- **Charts** use the measured numbers already in the text; each bar row is scaled to its own longest bar, and the values are printed on the bars.
+- The animations are generated: edit `docs/diagrams/*.mjs`, then run `node docs/diagrams/build.mjs` (add a scene name to rebuild only that one). Do not edit the SVG files by hand.
 
 Conventions: a claim marked **to verify** was reasoned or read from docs, not run here. Everything else was run on the versions in [overview](01-overview.md#versions).

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" width="600" height="560" role="img" aria-labelledby="t d">
+<title id="t">Editor modes: live-source versus boundary</title>
+<desc id="d">You edit a function in core. In live-source mode the language server reads core's source and utils diagnostics update immediately. In boundary mode tsc -b --watch must first rewrite core's declaration file, then the language server reads it and utils updates after the rebuild.</desc>
+<style>
+text{font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;fill:#e2e8f0}
+.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace}
+.b{font-weight:700}
+@keyframes a1{0%{fill:#1e293b;stroke:#475569}7.692%{fill:#1e293b;stroke:#475569}10%{fill:#273449;stroke:#34d399}93.846%{fill:#273449;stroke:#34d399}97.692%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a1{animation:a1 13s linear infinite}
+@keyframes a2{0%{fill:#1e293b;stroke:#475569}13.846%{fill:#1e293b;stroke:#475569}16.154%{fill:#273449;stroke:#34d399}93.846%{fill:#273449;stroke:#34d399}97.692%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a2{animation:a2 13s linear infinite}
+@keyframes a3{0%{fill:#1e293b;stroke:#475569}20%{fill:#1e293b;stroke:#475569}22.308%{fill:#273449;stroke:#34d399}93.846%{fill:#273449;stroke:#34d399}97.692%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a3{animation:a3 13s linear infinite}
+@keyframes a4{0%{opacity:0}24.615%{opacity:0}26.923%{opacity:1}93.846%{opacity:1}97.692%{opacity:0}100%{opacity:0}}.a4{animation:a4 13s linear infinite}
+@keyframes a5{0%{fill:#1e293b;stroke:#475569}7.692%{fill:#1e293b;stroke:#475569}10%{fill:#273449;stroke:#a78bfa}93.846%{fill:#273449;stroke:#a78bfa}97.692%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a5{animation:a5 13s linear infinite}
+@keyframes a6{0%{fill:#1e293b;stroke:#475569}15.385%{fill:#1e293b;stroke:#475569}17.692%{fill:#273449;stroke:#a78bfa}93.846%{fill:#273449;stroke:#a78bfa}97.692%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a6{animation:a6 13s linear infinite}
+@keyframes a7{0%{fill:#1e293b;stroke:#475569}42.308%{fill:#1e293b;stroke:#475569}44.615%{fill:#273449;stroke:#a78bfa}93.846%{fill:#273449;stroke:#a78bfa}97.692%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a7{animation:a7 13s linear infinite}
+@keyframes a8{0%{fill:#1e293b;stroke:#475569}50%{fill:#1e293b;stroke:#475569}52.308%{fill:#273449;stroke:#a78bfa}93.846%{fill:#273449;stroke:#a78bfa}97.692%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a8{animation:a8 13s linear infinite}
+@keyframes a9{0%{opacity:0}55.385%{opacity:0}57.692%{opacity:1}93.846%{opacity:1}97.692%{opacity:0}100%{opacity:0}}.a9{animation:a9 13s linear infinite}
+@keyframes a10{0%{opacity:0}18.462%{opacity:0}20.769%{opacity:1}41.538%{opacity:1}43.846%{opacity:0}100%{opacity:0}}.a10{animation:a10 13s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="600" height="560" rx="14" fill="#0f172a"/>
+<text x="300" y="34" font-size="18" fill="#e2e8f0" text-anchor="middle" class="b">You edit packages/core/src/index.ts</text>
+<text x="155" y="74" font-size="16" fill="#34d399" text-anchor="middle" class="b">Live-source (default)</text>
+<rect x="20" y="94" width="270" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" class="a1"/>
+<text x="155" y="130" font-size="14" fill="#e2e8f0" text-anchor="middle">you type in core</text>
+<g ><line x1="155" y1="154" x2="155" y2="170" stroke="#94a3b8" stroke-width="2"/><polygon points="155,178 150.2,170 159.8,170" fill="#94a3b8"/></g>
+<rect x="20" y="178" width="270" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" class="a2"/>
+<text x="155" y="204" font-size="14" fill="#e2e8f0" text-anchor="middle">language server reads core's</text>
+<text x="155" y="224" font-size="14" fill="#e2e8f0" text-anchor="middle">source</text>
+<g ><line x1="155" y1="238" x2="155" y2="254" stroke="#94a3b8" stroke-width="2"/><polygon points="155,262 150.2,254 159.8,254" fill="#94a3b8"/></g>
+<rect x="20" y="262" width="270" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" class="a3"/>
+<text x="155" y="298" font-size="14" fill="#e2e8f0" text-anchor="middle">utils diagnostics update</text>
+<g class="a4" opacity="1"><text x="155" y="346" font-size="15" fill="#34d399" text-anchor="middle" class="b">✓ updates as you type</text></g>
+<text x="445" y="74" font-size="16" fill="#a78bfa" text-anchor="middle" class="b">Boundary mode (opt-in)</text>
+<rect x="310" y="94" width="270" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" class="a5"/>
+<text x="445" y="130" font-size="14" fill="#e2e8f0" text-anchor="middle">you type in core</text>
+<g ><line x1="445" y1="154" x2="445" y2="170" stroke="#94a3b8" stroke-width="2"/><polygon points="445,178 440.2,170 449.8,170" fill="#94a3b8"/></g>
+<rect x="310" y="178" width="270" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" class="a6"/>
+<text x="445" y="204" font-size="14" fill="#e2e8f0" text-anchor="middle">tsc -b --watch rewrites</text>
+<text x="445" y="224" font-size="14" fill="#e2e8f0" text-anchor="middle">core/dist/index.d.ts</text>
+<g ><line x1="445" y1="238" x2="445" y2="254" stroke="#94a3b8" stroke-width="2"/><polygon points="445,262 440.2,254 449.8,254" fill="#94a3b8"/></g>
+<rect x="310" y="262" width="270" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" class="a7"/>
+<text x="445" y="288" font-size="14" fill="#e2e8f0" text-anchor="middle">language server reads the</text>
+<text x="445" y="308" font-size="14" fill="#e2e8f0" text-anchor="middle">.d.ts</text>
+<g ><line x1="445" y1="322" x2="445" y2="338" stroke="#94a3b8" stroke-width="2"/><polygon points="445,346 440.2,338 449.8,338" fill="#94a3b8"/></g>
+<rect x="310" y="346" width="270" height="60" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" class="a8"/>
+<text x="445" y="382" font-size="14" fill="#e2e8f0" text-anchor="middle">utils diagnostics update</text>
+<g class="a9" opacity="1"><text x="445" y="430" font-size="15" fill="#a78bfa" text-anchor="middle" class="b">✓ updates after the rebuild</text></g>
+<g class="a10" opacity="0"><text x="450" y="238" font-size="12" fill="#fbbf24" text-anchor="middle">…waiting for the watch rebuild</text></g>
+<rect x="20" y="450" width="560" height="90" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<text x="36" y="478" font-size="14" fill="#e2e8f0" text-anchor="start">Go-to-definition lands in the source in both modes</text>
+<text x="36" y="500" font-size="13" fill="#94a3b8" text-anchor="start">(boundary mode follows declarationMap from the .d.ts back to src).</text>
+<text x="36" y="524" font-size="13" fill="#94a3b8" text-anchor="start">Switch to boundary when an editor slows down on a large graph.</text>
+</svg>

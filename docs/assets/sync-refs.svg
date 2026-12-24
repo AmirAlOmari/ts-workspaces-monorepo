@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" width="600" height="640" role="img" aria-labelledby="t d">
+<title id="t">sync-refs turns workspace dependencies into tsconfig references</title>
+<desc id="d">You add "@acme/utils": "workspace:*" to apps/cli/package.json. pnpm sync-refs reads every workspace: dependency and rewrites the references array of apps/cli/tsconfig.json. In CI, sync-refs --check exits 0 when nothing would change.</desc>
+<style>
+text{font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;fill:#e2e8f0}
+.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace}
+.b{font-weight:700}
+@keyframes a1{0%{opacity:0}7.143%{opacity:0}10.714%{opacity:1}95%{opacity:1}98.571%{opacity:0}100%{opacity:0}}.a1{animation:a1 14s linear infinite}
+@keyframes a2{0%{stroke:#475569;fill:#0f172a}21.429%{stroke:#475569;fill:#0f172a}23.571%{stroke:#fbbf24;fill:#273449}57.143%{stroke:#fbbf24;fill:#273449}60%{stroke:#475569;fill:#0f172a}100%{stroke:#475569;fill:#0f172a}}.a2{animation:a2 14s linear infinite}
+@keyframes a3{0%{opacity:0}42.857%{opacity:0}46.429%{opacity:1}95%{opacity:1}98.571%{opacity:0}100%{opacity:0}}.a3{animation:a3 14s linear infinite}
+@keyframes a4{0%{transform:translate(400px,166px)}0%{transform:translate(400px,166px)}15.714%{transform:translate(400px,166px)}15.714%{transform:translate(400px,166px)}24.286%{transform:translate(300px,236px)}24.286%{transform:translate(300px,236px)}31.429%{transform:translate(300px,298px)}31.429%{transform:translate(300px,298px)}40%{transform:translate(300px,420px)}40%{transform:translate(300px,420px)}42.857%{transform:translate(300px,490px)}42.857%{transform:translate(300px,490px)}100%{transform:translate(300px,490px)}100%{transform:translate(300px,490px)}}.a4{animation:a4 14s linear infinite}
+@keyframes a5{0%{opacity:0}17.143%{opacity:0}18.571%{opacity:1}45%{opacity:1}47.143%{opacity:0}100%{opacity:0}}.a5{animation:a5 14s linear infinite}
+@keyframes a6{0%{stroke:#475569}58.571%{stroke:#475569}60.714%{stroke:#34d399}95%{stroke:#34d399}97.857%{stroke:#475569}100%{stroke:#475569}}.a6{animation:a6 14s linear infinite}
+@keyframes a7{0%{opacity:0}60%{opacity:0}62.143%{opacity:1}95%{opacity:1}97.857%{opacity:0}100%{opacity:0}}.a7{animation:a7 14s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="600" height="640" rx="14" fill="#0f172a"/>
+<text x="300" y="34" font-size="18" fill="#e2e8f0" text-anchor="middle" class="b">References are generated, never hand-edited</text>
+<rect x="20" y="56" width="560" height="150" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<text x="36" y="78" font-size="13" fill="#94a3b8" text-anchor="start">apps/cli/package.json</text>
+<text x="36" y="104" font-size="13" fill="#e2e8f0" text-anchor="start" class="m">{</text>
+<text x="52" y="126" font-size="13" fill="#e2e8f0" text-anchor="start" class="m">"dependencies": {</text>
+<text x="68" y="148" font-size="13" fill="#e2e8f0" text-anchor="start" class="m">"@acme/core": "workspace:*",</text>
+<g class="a1" opacity="1"><rect x="60" y="154" width="340" height="24" rx="5" fill="#134e4a" stroke="#34d399" stroke-width="1.5"/><text x="68" y="171" font-size="13" fill="#34d399" text-anchor="start" class="m">"@acme/utils": "workspace:*"</text></g>
+<text x="52" y="194" font-size="13" fill="#e2e8f0" text-anchor="start" class="m">}</text>
+<text x="420" y="171" font-size="13" fill="#34d399" text-anchor="start">← you add this</text>
+<g ><line x1="300" y1="206" x2="300" y2="254" stroke="#94a3b8" stroke-width="2"/><polygon points="300,262 295.2,254 304.8,254" fill="#94a3b8"/></g>
+<rect x="190" y="222" width="220" height="30" rx="15" fill="#0f172a" stroke="#475569" stroke-width="2" class="a2"/>
+<text x="300" y="242" font-size="14" fill="#fbbf24" text-anchor="middle" class="m b">pnpm sync-refs</text>
+<rect x="20" y="262" width="560" height="72" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<text x="36" y="286" font-size="13" fill="#94a3b8" text-anchor="start" class="m">scripts/sync-refs.mjs</text>
+<text x="36" y="308" font-size="14" fill="#e2e8f0" text-anchor="start">reads every workspace: dependency, rewrites each references array</text>
+<text x="36" y="326" font-size="13" fill="#94a3b8" text-anchor="start">sorted, as relative paths</text>
+<g ><line x1="300" y1="334" x2="300" y2="372" stroke="#94a3b8" stroke-width="2"/><polygon points="300,380 295.2,372 304.8,372" fill="#94a3b8"/></g>
+<rect x="20" y="380" width="560" height="150" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<text x="36" y="402" font-size="13" fill="#94a3b8" text-anchor="start">apps/cli/tsconfig.json</text>
+<text x="36" y="428" font-size="13" fill="#e2e8f0" text-anchor="start" class="m">{ …</text>
+<text x="52" y="450" font-size="13" fill="#e2e8f0" text-anchor="start" class="m">"references": [</text>
+<text x="68" y="472" font-size="13" fill="#e2e8f0" text-anchor="start" class="m">{ "path": "../../packages/core" },</text>
+<g class="a3" opacity="1"><rect x="60" y="478" width="400" height="24" rx="5" fill="#134e4a" stroke="#34d399" stroke-width="1.5"/><text x="68" y="495" font-size="13" fill="#34d399" text-anchor="start" class="m">{ "path": "../../packages/utils" }</text></g>
+<text x="52" y="520" font-size="13" fill="#e2e8f0" text-anchor="start" class="m">]</text>
+<g class="a5" opacity="0"><g class="a4"><circle r="8" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/></g></g>
+<rect x="20" y="552" width="560" height="56" rx="10" fill="#0f172a" stroke="#475569" stroke-width="2" class="a6"/>
+<text x="36" y="576" font-size="14" fill="#e2e8f0" text-anchor="start" class="m">CI: node scripts/sync-refs.mjs --check</text>
+<g class="a7" opacity="1"><text x="36" y="597" font-size="13" fill="#34d399" text-anchor="start">exit 0: nothing would change. Forget the step above and it exits 1.</text></g>
+</svg>

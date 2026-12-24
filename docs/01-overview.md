@@ -2,6 +2,8 @@
 
 Next: [2. TypeScript](02-typescript.md) · Index: [book](README.md)
 
+> The diagrams in this book are animated SVGs. If one looks static, see [About the diagrams](README.md#about-the-diagrams).
+
 ## Shape
 
 ```
@@ -20,6 +22,34 @@ Three layers, each with one job:
 1. **pnpm** links packages (`workspace:*`) and orders installs. See [3](03-pnpm.md).
 2. **TypeScript project references** define the build graph and the incremental cache. See [2](02-typescript.md).
 3. **Tools** (format, lint, test) run on top and never change how packages resolve each other. See [4](04-toolchain.md) and [5](05-testing.md).
+
+![Three layers: pnpm links packages, TypeScript builds the graph, tools check and test. A highlight moves down pnpm install, tsc -b, vitest run.](assets/layers.svg)
+
+### The demo graph
+
+The two packages and the app form the smallest graph that still has a transitive edge. Arrows read "depends on" and are exactly the `workspace:*` entries that `sync-refs` turns into tsconfig `references`.
+
+```mermaid
+flowchart BT
+  core["packages/core<br/>add, Point"]
+  utils["packages/utils<br/>double"]
+  cli["apps/cli<br/>prints double(p)"]
+  utils -->|workspace:*| core
+  cli -->|workspace:*| utils
+  cli -->|workspace:*| core
+```
+
+Build order is the reverse reading of the arrows: `core`, then `utils`, then `cli` ([2](02-typescript.md#how-tsc--b-orders-and-skips-work)).
+
+### What lives where
+
+| File                                                  | Layer      | Written by                        | Read by                         |
+| ----------------------------------------------------- | ---------- | --------------------------------- | ------------------------------- |
+| `pnpm-workspace.yaml`, `package.json` `workspace:*`   | pnpm       | you                               | pnpm, `sync-refs`, Node, Vite   |
+| `exports` in each `package.json`                      | pnpm       | you                               | `tsc`, Node, Vite, Vitest       |
+| `tsconfig.base.json`, per-package `tsconfig.json`     | TypeScript | you (`references` by `sync-refs`) | `tsc`, editors                  |
+| `dist/`, `tsconfig.tsbuildinfo`                       | TypeScript | `tsc -b`                          | `tsc -b`, Node (production run) |
+| `.oxlintrc.json`, `.oxfmtrc.json`, `vitest.config.ts` | tools      | you                               | the tools only                  |
 
 ## Decisions made
 
