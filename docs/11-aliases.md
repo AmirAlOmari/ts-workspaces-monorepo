@@ -31,14 +31,14 @@ A scratch project with `"paths": { "@lib/*": ["./src/lib/*"] }` and `import { hi
 
 4. Running the `.ts` file directly with Node's type stripping fails with the same error, because Node does not read tsconfig.
 
-So `paths` is a promise made to the type checker only. Every other consumer needs its own copy of the table (a Vite alias, a Vitest alias, a bundler plugin, a post-compile rewriter), and the copies drift. For Vite, Vitest and other tools the exact setup was **not run here**: the claim is "they need configuration", not a specific recipe.
+So `paths` is a promise made to the type checker only. Every other consumer needs its own copy of the table (a Vite alias, a Vitest alias, a bundler plugin, a post-compile rewriter), and the copies drift. For Vitest the same alias fails in a test file: `Error: Cannot find package '@lib/a' imported from .../a.test.ts` (Vitest 5.0.5, tsconfig `paths` only), and it passes once `resolve.alias` repeats the mapping in `vitest.config.ts`. That is the duplicated table in action. Other bundlers and tools were not run; the claim for them is only "they need configuration".
 
 Two TypeScript 7 details found on the way:
 
 - `baseUrl` is **removed**: `error TS5102: Option 'baseUrl' has been removed`. Old tutorials that start with `baseUrl: "."` do not apply.
 - Without `baseUrl`, each `paths` target must start with `./`, otherwise `error TS5090: Non-relative paths are not allowed. Did you forget a leading './'?`.
 
-TypeScript 6.0.3 accepted the same `paths` config (no `baseUrl`) with `--noEmit`; whether it still accepts `baseUrl` itself was not checked (**to verify** if you migrate an old repo).
+TypeScript 6.0.3 accepted the same `paths` config (no `baseUrl`) and, given `baseUrl`, stops with `error TS5101: Option 'baseUrl' is deprecated and will stop functioning in TypeScript 7.0. Specify compilerOption "ignoreDeprecations": "6.0" to silence this error.` So an old repo migrates in two steps: silence it on 6, delete `baseUrl` and prefix every `paths` target with `./` before 7.
 
 ## Between packages: `workspace:*` and `exports`
 
@@ -67,8 +67,9 @@ Checked in this repo's real configuration, with a file `packages/core/src/intern
 | `node --conditions=@acme/source apps/cli/src/index.ts` | works                                                                                         |
 | Vitest 5.0.5 with the existing `vitest.config.ts`      | a test in `core` importing the code passes                                                    |
 | Edit only `scale.ts`, then `tsc -b --verbose`          | `core` rebuilds, `utils` and `cli` report "up to date with .d.ts files from its dependencies" |
+| `pnpm lint` (Oxlint type-aware)                        | clean; a bad `#internal/nope` is reported as TS2307                                           |
 
-Rules: keys must start with `#`; every entry needs a `default` (or another condition Node uses at runtime) pointing into `dist`, or the emitted code breaks in production; keep `@acme/source` first. Not tried here: `imports` entries that map to another package, and the Oxlint type-aware pass on files that use `#` specifiers (**to verify**).
+Rules: keys must start with `#`; every entry needs a `default` (or another condition Node uses at runtime) pointing into `dist`, or the emitted code breaks in production; keep `@acme/source` first. Oxlint's type-aware pass (`pnpm lint`) accepts files that use `#` specifiers and reports a mistyped one as `TS2307: Cannot find module '#internal/nope'`. Not tried here: `imports` entries that map to another package.
 
 ## When a bundler alias is still fine
 

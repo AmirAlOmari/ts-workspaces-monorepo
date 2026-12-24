@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" width="600" height="520" role="img" aria-labelledby="t d">
+<title id="t">Restoring dist and tsbuildinfo into a fresh checkout</title>
+<desc id="d">In a fresh checkout the sources are newer than the restored outputs. tsc -b compares contents through tsbuildinfo, so it only updates output timestamps and compiles nothing. If only dist is restored and tsbuildinfo is missing, the project is out of date and is rebuilt.</desc>
+<style>
+text{font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;fill:#e2e8f0}
+.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace}
+.b{font-weight:700}
+@keyframes a1{0%{fill:#1e293b;stroke:#475569}5%{fill:#1e293b;stroke:#475569}6.5%{fill:#273449;stroke:#34d399}45%{fill:#273449;stroke:#34d399}46.5%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a1{animation:a1 20s linear infinite}
+@keyframes a2{0%{opacity:0.3}8%{opacity:0.3}9.5%{opacity:1}45%{opacity:1}46.5%{opacity:0.3}100%{opacity:0.3}}.a2{animation:a2 20s linear infinite}
+@keyframes a3{0%{opacity:0.3}16%{opacity:0.3}17.5%{opacity:1}45%{opacity:1}46.5%{opacity:0.3}100%{opacity:0.3}}.a3{animation:a3 20s linear infinite}
+@keyframes a4{0%{opacity:0.3}24%{opacity:0.3}25.5%{opacity:1}45%{opacity:1}46.5%{opacity:0.3}100%{opacity:0.3}}.a4{animation:a4 20s linear infinite}
+@keyframes a5{0%{fill:#1e293b;stroke:#475569}52.5%{fill:#1e293b;stroke:#475569}54%{fill:#273449;stroke:#f87171}92.5%{fill:#273449;stroke:#f87171}94%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a5{animation:a5 20s linear infinite}
+@keyframes a6{0%{opacity:0.3}55.5%{opacity:0.3}57%{opacity:1}92.5%{opacity:1}94%{opacity:0.3}100%{opacity:0.3}}.a6{animation:a6 20s linear infinite}
+@keyframes a7{0%{opacity:0.3}63.5%{opacity:0.3}65%{opacity:1}92.5%{opacity:1}94%{opacity:0.3}100%{opacity:0.3}}.a7{animation:a7 20s linear infinite}
+@keyframes a8{0%{opacity:0.3}71.5%{opacity:0.3}73%{opacity:1}92.5%{opacity:1}94%{opacity:0.3}100%{opacity:0.3}}.a8{animation:a8 20s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="600" height="520" rx="14" fill="#0f172a"/>
+<text x="300" y="32" font-size="18" fill="#e2e8f0" text-anchor="middle" class="b">CI: restored cache meets fresh sources</text>
+<rect x="20" y="52" width="270" height="76" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<text x="36" y="78" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">git checkout</text>
+<text x="36" y="102" font-size="12" fill="#94a3b8" text-anchor="start" class="m">src/*.ts  (modified: now)</text>
+<rect x="310" y="52" width="270" height="76" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+<text x="326" y="78" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">restored cache</text>
+<text x="326" y="102" font-size="12" fill="#94a3b8" text-anchor="start" class="m">dist + tsbuildinfo (older)</text>
+<rect x="20" y="150" width="560" height="160" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.2" class="a1"/>
+<text x="36" y="180" font-size="16" fill="#34d399" text-anchor="start" class="b">Both halves restored</text>
+<g class="a2" opacity="1"><text x="36" y="216" font-size="13" fill="#e2e8f0" text-anchor="start" class="m">is up to date but needs to update timestamps</text></g>
+<g class="a3" opacity="1"><text x="36" y="246" font-size="13" fill="#e2e8f0" text-anchor="start" class="m">Updating output timestamps of project</text></g>
+<g class="a4" opacity="1"><text x="36" y="276" font-size="13" fill="#34d399" text-anchor="start">→ nothing compiled (0.12 s, 40 packages, TS 7)</text></g>
+<rect x="20" y="332" width="560" height="160" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.2" class="a5"/>
+<text x="36" y="362" font-size="16" fill="#f87171" text-anchor="start" class="b">Only dist restored</text>
+<g class="a6" opacity="1"><text x="36" y="398" font-size="13" fill="#e2e8f0" text-anchor="start" class="m">is out of date because output file</text></g>
+<g class="a7" opacity="1"><text x="36" y="428" font-size="13" fill="#e2e8f0" text-anchor="start" class="m">'…/tsconfig.tsbuildinfo' does not exist</text></g>
+<g class="a8" opacity="1"><text x="36" y="458" font-size="13" fill="#f87171" text-anchor="start">→ every project rebuilt from scratch</text></g>
+<text x="300" y="512" font-size="12" fill="#94a3b8" text-anchor="middle">Verified with TypeScript 7.0.2 and 6.0.3: both decide by content, not file times.</text>
+</svg>

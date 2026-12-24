@@ -22,6 +22,8 @@ packages/utils/node_modules/@acme/core -> ../../../core
 
 `packages/core` has no `@acme` entry because it declares no workspace dependencies. Third-party packages (TypeScript, Oxlint, Vitest) live once in the virtual store under the root `node_modules/.pnpm/` and are linked into the packages that declare them.
 
+![pnpm install finds three packages from the workspace globs, then creates a symlink for each workspace dependency.](assets/install-walk.svg)
+
 ```mermaid
 flowchart LR
   ws["pnpm-workspace.yaml<br/>packages/*, apps/*"] --> inst["pnpm install"]
@@ -73,7 +75,7 @@ Keep the name scoped. A bare `source` can pull other packages' raw sources out o
 
 ## Source files Node can run
 
-Node's type stripping needs explicit `.ts` extensions on relative imports and erasable-only syntax (no enums, namespaces, parameter properties). Test files import siblings with `.ts` (allowed by `allowImportingTsExtensions` in `tsconfig.test.json`), which also keeps them runnable under type stripping. Production sources that only consume packages by name need no extension. If a package starts using relative imports, add `rewriteRelativeImportExtensions` so `tsc` emits `.js`. This was reasoned, **to verify during implementation** for production sources.
+Node's type stripping needs explicit `.ts` extensions on relative imports and erasable-only syntax (no enums, namespaces, parameter properties). Test files import siblings with `.ts` (allowed by `allowImportingTsExtensions` in `tsconfig.test.json`), which also keeps them runnable under type stripping. Production sources that only consume packages by name need no extension. If a package starts using relative imports, add `rewriteRelativeImportExtensions` so `tsc` emits `.js`. Verified with a relative import `./helper.ts` in `core`'s production source: `tsc -b` emits `import { k } from "./helper.js"` into `dist` (that is `rewriteRelativeImportExtensions`, already set in the base config), `node apps/cli/dist/index.js` and `node --conditions=@acme/source apps/cli/src/index.ts` both run. Writing `./helper` with no extension fails twice: `TS2835: Relative import paths need explicit file extensions ... Did you mean './helper.js'?` from the compiler and `ERR_MODULE_NOT_FOUND` from Node.
 
 ## Adding a dependency
 

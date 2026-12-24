@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 456" width="600" height="456" role="img" aria-labelledby="t d">
+<title id="t">Why running TypeScript sources through a workspace symlink works</title>
+<desc id="d">Node resolves the pnpm symlink to its real path under packages/utils/src, outside node_modules, and strips types there. A TypeScript file copied into a real node_modules folder is refused with ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING.</desc>
+<style>
+text{font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;fill:#e2e8f0}
+.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace}
+.b{font-weight:700}
+@keyframes a1{0%{stroke:#475569}7.143%{stroke:#475569}9.286%{stroke:#34d399}44.286%{stroke:#34d399}46.429%{stroke:#475569}100%{stroke:#475569}}.a1{animation:a1 14s linear infinite}
+@keyframes a2{0%{opacity:0.3}10%{opacity:0.3}12.143%{opacity:1}44.286%{opacity:1}46.429%{opacity:0.3}100%{opacity:0.3}}.a2{animation:a2 14s linear infinite}
+@keyframes a3{0%{opacity:0.3}19.286%{opacity:0.3}21.429%{opacity:1}44.286%{opacity:1}46.429%{opacity:0.3}100%{opacity:0.3}}.a3{animation:a3 14s linear infinite}
+@keyframes a4{0%{opacity:0.3}28.571%{opacity:0.3}30.714%{opacity:1}44.286%{opacity:1}46.429%{opacity:0.3}100%{opacity:0.3}}.a4{animation:a4 14s linear infinite}
+@keyframes a5{0%{stroke:#475569}53.571%{stroke:#475569}55.714%{stroke:#f87171}90.714%{stroke:#f87171}92.857%{stroke:#475569}100%{stroke:#475569}}.a5{animation:a5 14s linear infinite}
+@keyframes a6{0%{opacity:0.3}56.429%{opacity:0.3}58.571%{opacity:1}90.714%{opacity:1}92.857%{opacity:0.3}100%{opacity:0.3}}.a6{animation:a6 14s linear infinite}
+@keyframes a7{0%{opacity:0.3}65.714%{opacity:0.3}67.857%{opacity:1}90.714%{opacity:1}92.857%{opacity:0.3}100%{opacity:0.3}}.a7{animation:a7 14s linear infinite}
+@keyframes a8{0%{opacity:0.3}75%{opacity:0.3}77.143%{opacity:1}90.714%{opacity:1}92.857%{opacity:0.3}100%{opacity:0.3}}.a8{animation:a8 14s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="600" height="456" rx="14" fill="#0f172a"/>
+<text x="300" y="32" font-size="18" fill="#e2e8f0" text-anchor="middle" class="b">Node strips types by real path</text>
+<rect x="20" y="56" width="560" height="172" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2" class="a1"/>
+<text x="36" y="84" font-size="15" fill="#34d399" text-anchor="start" class="b">Workspace symlink (this repo)</text>
+<g class="a2" opacity="1"><rect x="36" y="108" width="528" height="30" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/><text x="48" y="128" font-size="12" fill="#e2e8f0" text-anchor="start" class="m">apps/cli/node_modules/@acme/utils</text></g>
+<g ><line x1="300" y1="138" x2="300" y2="141" stroke="#94a3b8" stroke-width="2"/><polygon points="300,146 297,141 303,141" fill="#94a3b8"/></g>
+<g class="a3" opacity="1"><rect x="36" y="146" width="528" height="30" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/><text x="48" y="166" font-size="12" fill="#e2e8f0" text-anchor="start" class="m">real path: packages/utils/src/index.ts</text></g>
+<g ><line x1="300" y1="176" x2="300" y2="179" stroke="#94a3b8" stroke-width="2"/><polygon points="300,184 297,179 303,179" fill="#94a3b8"/></g>
+<g class="a4" opacity="1"><rect x="36" y="184" width="528" height="30" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/><text x="48" y="204" font-size="12" fill="#34d399" text-anchor="start" class="m">✓ types stripped, runs</text></g>
+<rect x="20" y="232" width="560" height="172" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2" class="a5"/>
+<text x="36" y="260" font-size="15" fill="#f87171" text-anchor="start" class="b">A .ts file copied into node_modules</text>
+<g class="a6" opacity="1"><rect x="36" y="284" width="528" height="30" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/><text x="48" y="304" font-size="12" fill="#e2e8f0" text-anchor="start" class="m">node_modules/foo/index.ts</text></g>
+<g ><line x1="300" y1="314" x2="300" y2="317" stroke="#94a3b8" stroke-width="2"/><polygon points="300,322 297,317 303,317" fill="#94a3b8"/></g>
+<g class="a7" opacity="1"><rect x="36" y="322" width="528" height="30" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/><text x="48" y="342" font-size="12" fill="#e2e8f0" text-anchor="start" class="m">real path: the same, inside node_modules</text></g>
+<g ><line x1="300" y1="352" x2="300" y2="355" stroke="#94a3b8" stroke-width="2"/><polygon points="300,360 297,355 303,355" fill="#94a3b8"/></g>
+<g class="a8" opacity="1"><rect x="36" y="360" width="528" height="30" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/><text x="48" y="380" font-size="12" fill="#f87171" text-anchor="start" class="m">✗ ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING</text></g>
+<text x="300" y="440" font-size="12" fill="#94a3b8" text-anchor="middle">Reproduced with Node 22.24; not re-checked on Node 24.</text>
+</svg>
