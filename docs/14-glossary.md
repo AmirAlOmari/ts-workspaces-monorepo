@@ -1,6 +1,6 @@
 # 14. Glossary and cheat sheet
 
-Prev: [13. Troubleshooting](13-troubleshooting.md) · Index: [book](README.md)
+Prev: [13. Troubleshooting](13-troubleshooting.md) · Next: [15. Tools](15-tools.md) · Index: [book](README.md)
 
 ## Terms
 
@@ -25,6 +25,7 @@ Prev: [13. Troubleshooting](13-troubleshooting.md) · Index: [book](README.md)
 | **Early cutoff**                | Not rebuilding dependants when a dependency's `.d.ts` came out unchanged                                                       | [2](02-typescript.md#early-cutoff)                    |
 | **Program**                     | The set of files one compiler run reads for a project: its sources plus the `.d.ts` files they import, even through re-exports | [2](02-typescript.md#re-exports-and-distance)         |
 | **Timestamps touched**          | `tsc -b` verdict "up to date" that still updates output file times so later runs stay cheap                                    | [2](02-typescript.md#early-cutoff)                    |
+| **Condition flag**              | `--conditions=@acme/source` (or the tool's setting) for a tool that does not read tsconfig `customConditions`                  | [15](15-tools.md)                                     |
 | **Version stamp**               | The compiler version stored in `tsbuildinfo`; a different version rebuilds everything                                          | [6](06-ci.md#fresh-checkout-and-the-compiler-version) |
 | **Critical path**               | The longest chain of projects that must build in sequence; the floor for parallel build time                                   | [2](02-typescript.md#parallelism)                     |
 | **Live-source mode**            | Editor default: the language server reads dependency sources                                                                   | [2](02-typescript.md#editor-modes)                    |

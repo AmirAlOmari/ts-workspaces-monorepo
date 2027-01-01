@@ -259,7 +259,7 @@ export function typeStripping() {
     });
   });
   s.add(
-    text(300, 440, "Reproduced with Node 22.24; not re-checked on Node 24.", {
+    text(300, 440, "Reproduced with Node 22.24 and Node 24.24.", {
       size: 12,
       anchor: "middle",
       fill: C.dim,
@@ -410,14 +410,14 @@ export function addPackage() {
 
 // --------------------------------------------------------- fresh checkout
 export function freshCheckout() {
-  const dur = 20;
+  const dur = 27;
   const s = new Scene({
     name: "fresh-checkout",
     w: 600,
-    h: 520,
+    h: 640,
     dur,
     title: "Restoring dist and tsbuildinfo into a fresh checkout",
-    desc: "In a fresh checkout the sources are newer than the restored outputs. tsc -b compares contents through tsbuildinfo, so it only updates output timestamps and compiles nothing. If only dist is restored and tsbuildinfo is missing, the project is out of date and is rebuilt.",
+    desc: "In a fresh checkout the sources are newer than the restored outputs. With both dist and tsbuildinfo restored, tsc -b decides by content: the leaf is only touched, dependants are at most re-checked, nothing is rewritten, and the next run is a no-op. With only dist restored the project is rebuilt. With only tsbuildinfo restored tsc -b wrongly believes it is up to date and dist stays missing.",
   });
   s.add(
     text(300, 32, "CI: restored cache meets fresh sources", {
@@ -426,61 +426,71 @@ export function freshCheckout() {
       bold: true,
     }),
   );
-  s.add(rect(20, 52, 270, 76, { fill: C.panel }));
+  s.add(rect(20, 52, 270, 70, { fill: C.panel }));
   s.add(text(36, 78, "git checkout", { size: 14, bold: true }));
   s.add(text(36, 102, "src/*.ts  (modified: now)", { size: 12, mono: true, fill: C.dim }));
-  s.add(rect(310, 52, 270, 76, { fill: C.panel }));
+  s.add(rect(310, 52, 270, 70, { fill: C.panel }));
   s.add(text(326, 78, "restored cache", { size: 14, bold: true }));
   s.add(text(326, 102, "dist + tsbuildinfo (older)", { size: 12, mono: true, fill: C.dim }));
 
   const scen = [
     {
-      y: 150,
+      y: 140,
       t: 1.0,
       color: C.green,
-      title: "Both halves restored",
+      title: "Both restored",
       lines: [
-        "is up to date but needs to update timestamps",
-        "Updating output timestamps of project",
-        "→ nothing compiled (0.12 s, 40 packages, TS 7)",
+        "core: up to date, timestamps updated",
+        "dependants: re-checked or touched, nothing written",
+        "→ next run is a no-op (about 0.1 s)",
       ],
     },
     {
-      y: 332,
-      t: 10.5,
-      color: C.red,
+      y: 294,
+      t: 9.5,
+      color: C.amber,
       title: "Only dist restored",
       lines: [
-        "is out of date because output file",
+        "out of date: output file",
         "'…/tsconfig.tsbuildinfo' does not exist",
         "→ every project rebuilt from scratch",
+      ],
+    },
+    {
+      y: 448,
+      t: 18,
+      color: C.red,
+      title: "Only tsbuildinfo restored",
+      lines: [
+        "'up to date because newest input is older",
+        "than output tsconfig.tsbuildinfo'",
+        "→ dist is NOT recreated: missing dist stays missing",
       ],
     },
   ];
   scen.forEach((c) => {
     const k = s.track(IDLE, [
       [c.t, 0.3, { fill: C.panel2, stroke: c.color }],
-      [c.t + 8, 0.3, IDLE],
+      [c.t + 7.5, 0.3, IDLE],
     ]);
-    s.add(rect(20, c.y, 560, 160, { class: k, "stroke-width": 2.2 }));
-    s.add(text(36, c.y + 30, c.title, { size: 16, bold: true, fill: c.color }));
+    s.add(rect(20, c.y, 560, 144, { class: k, "stroke-width": 2.2 }));
+    s.add(text(36, c.y + 28, c.title, { size: 16, bold: true, fill: c.color }));
     c.lines.forEach((t, j) => {
       const l = s.track({ opacity: 0.3 }, [
         [c.t + 0.6 + j * 1.6, 0.3, { opacity: 1 }],
-        [c.t + 8, 0.3, { opacity: 0.3 }],
+        [c.t + 7.5, 0.3, { opacity: 0.3 }],
       ]);
       s.add(
-        `<g class="${l}" opacity="1">${text(36, c.y + 66 + j * 30, t, { size: 13, mono: j < 2, fill: j === 2 ? c.color : C.text })}</g>`,
+        `<g class="${l}" opacity="1">${text(36, c.y + 62 + j * 28, t, { size: 13, mono: j < 2, fill: j === 2 ? c.color : C.text })}</g>`,
       );
     });
   });
   s.add(
-    text(
-      300,
-      512,
-      "Verified with TypeScript 7.0.2 and 6.0.3: both decide by content, not file times.",
-      { size: 12, anchor: "middle", fill: C.dim },
-    ),
+    text(300, 620, "TS 7.0.2 and 6.0.3, 3-package demo: both decide by content, not file times.", {
+      size: 12,
+      anchor: "middle",
+      fill: C.dim,
+    }),
   );
   return s;
 }

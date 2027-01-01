@@ -16,6 +16,9 @@ Each entry below was **reproduced in this repo** (TS 7.0.2, Node 22 in the sandb
 | `TS5102` baseUrl, `TS5090` paths                       | [aliases](11-aliases.md#what-paths-does-measured)                          |
 | `ERR_MODULE_NOT_FOUND` running Node                    | [Node cannot find a package or dist](#err_module_not_found-from-node)      |
 | `pnpm typecheck` fails but code is fine                | [references drift](#pnpm-typecheck-fails-on-sync-refs---check)             |
+| `tsc -b` up to date but no `dist`                      | [missing dist](#tsc--b-says-up-to-date-but-dist-is-missing)                |
+| Tests pass but nothing was rebuilt                     | [tests tested dist](#tests-pass-but-they-tested-dist)                      |
+| esbuild or tsx cannot resolve `@acme/*`                | [esbuild](#esbuild-could-not-resolve-acmeutils)                            |
 
 ## TS6305: output file has not been built from source file
 
@@ -102,13 +105,31 @@ Error: Cannot find module '.../apps/cli/dist/index.js'
 
 **Fix.** `pnpm build`, or add `--conditions=@acme/source` to run sources. The error `Cannot find package '@lib/a.js'` is a different disease: an alias Node cannot see ([page 11](11-aliases.md)).
 
+## `tsc -b` says up to date, but `dist` is missing
+
+**Cause.** `dist` was deleted (or only `tsbuildinfo` was restored from a cache) while `tsconfig.tsbuildinfo` stayed. Observed: `Project 'packages/core/tsconfig.json' is up to date because newest input 'packages/core/src/index.ts' is older than output 'packages/core/tsconfig.tsbuildinfo'`, and `dist` stayed absent. Downstream, Node and tsx then fail with `ERR_MODULE_NOT_FOUND ... dist/index.js`.
+
+**Fix.** `pnpm clean && pnpm build`, or delete the `tsbuildinfo` files too. Never delete `dist` by itself; cache and restore the two together ([6](06-ci.md#fresh-checkout-and-the-compiler-version)).
+
+## Tests pass, but they tested `dist`
+
+**Cause.** Vitest does not read `customConditions` from tsconfig. Without `ssr.resolve.conditions: ["@acme/source"]` in `vitest.config.ts`, imports of `@acme/*` resolve through `default` to `dist`: the run fails if `dist` is missing (`Failed to resolve entry for package "@acme/core"`) and silently tests stale output if it exists.
+
+**Fix.** Keep the condition in the config, and keep a test that fails without it if you change the setup ([5](05-testing.md#pitfalls)).
+
+## esbuild: `Could not resolve "@acme/utils"`
+
+**Cause.** esbuild reads tsconfig `paths` but not `customConditions`, so without a built `dist` it cannot resolve workspace packages.
+
+**Fix.** Pass `--conditions=@acme/source` (or `conditions: ["@acme/source"]` in the API). tsx needs the same flag. Vite 8 needs nothing ([15](15-tools.md)).
+
 ## Tests behave differently from the app
 
 Vitest transforms sources, Node does not. A test can pass on code Node rejects. CI runs the CLI from source with plain Node for this reason. If a mock does not take effect, register it before the first import of the mocked module ([page 5](05-testing.md#pitfalls)).
 
-## Not reproduced here
+## Only partly reproduced
 
-- The editor shows errors that `tsc -b` does not, or the reverse. Likely causes are boundary mode with a stopped `pnpm dev`, or a stale TypeScript server; restart the server first. The TS 6 server and the VS Code TS 7 server are **to verify** ([roadmap](09-roadmap.md)).
+- The editor shows errors that `tsc -b` does not, or the reverse. The most likely cause is boundary mode with a stopped `pnpm dev`: the language servers were checked and in boundary mode they do not see an unsaved edit in a dependency ([2](02-typescript.md#checked-against-real-language-servers)). A stale TypeScript server is the second suspect; restart it. The VS Code UI itself was not exercised.
 
 ## Everything rebuilds after switching TypeScript versions
 

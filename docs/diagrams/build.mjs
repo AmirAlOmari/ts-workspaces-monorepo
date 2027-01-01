@@ -7,7 +7,7 @@ const out = join(dirname(fileURLToPath(import.meta.url)), "..", "assets");
 mkdirSync(out, { recursive: true });
 
 const names = process.argv.slice(2);
-const modules = ["layers", "resolution", "tscgraph", "flows", "charts", "graph", "more"];
+const modules = ["layers", "resolution", "tscgraph", "flows", "charts", "graph", "more", "tools"];
 for (const m of modules) {
   const mod = await import(`./${m}.mjs`);
   for (const fn of Object.values(mod)) {
