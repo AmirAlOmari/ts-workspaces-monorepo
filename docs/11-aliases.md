@@ -31,7 +31,7 @@ A scratch project with `"paths": { "@lib/*": ["./src/lib/*"] }` and `import { hi
 
 4. Running the `.ts` file directly with Node's type stripping fails with the same error, because Node does not read tsconfig.
 
-So `paths` is a promise made to the type checker only. Every other consumer needs its own copy of the table (a Vite alias, a Vitest alias, a bundler plugin, a post-compile rewriter), and the copies drift. For Vitest the same alias fails in a test file: `Error: Cannot find package '@lib/a' imported from .../a.test.ts` (Vitest 5.0.5, tsconfig `paths` only), and it passes once `resolve.alias` repeats the mapping in `vitest.config.ts`. That is the duplicated table in action. Other bundlers and tools were not run; the claim for them is only "they need configuration".
+So `paths` is a promise made to the type checker only. Every other consumer needs its own copy of the table (a Vite alias, a Vitest alias, a bundler plugin, a post-compile rewriter), and the copies drift. For Vitest the same alias fails in a test file: `Error: Cannot find package '@lib/a' imported from .../a.test.ts` (Vitest 5.0.5, tsconfig `paths` only), and it passes once `resolve.alias` repeats the mapping in `vitest.config.ts`. That is the duplicated table in action. Other bundlers and tools were not run.
 
 Two TypeScript 7 details found on the way:
 
@@ -39,6 +39,10 @@ Two TypeScript 7 details found on the way:
 - Without `baseUrl`, each `paths` target must start with `./`, otherwise `error TS5090: Non-relative paths are not allowed. Did you forget a leading './'?`.
 
 TypeScript 6.0.3 accepted the same `paths` config (no `baseUrl`) and, given `baseUrl`, stops with `error TS5101: Option 'baseUrl' is deprecated and will stop functioning in TypeScript 7.0. Specify compilerOption "ignoreDeprecations": "6.0" to silence this error.` So an old repo migrates in two steps: silence it on 6, delete `baseUrl` and prefix every `paths` target with `./` before 7.
+
+### Other tools that read `paths`
+
+Not every tool ignores it. Measured (page [15](15-tools.md) has the full matrix): **esbuild 0.28.2** (bundling) and **tsx 4.23.18** (running) honour tsconfig `paths`, and **Vite 8.4.6** `vite build` resolved it with no config; Node and Vitest 5.0.5 did not. But an esbuild _transform-only_ run keeps `import { hi } from "@lib/a"` in its output, so the alias still has to be resolved by whatever runs that output. The support is per tool and per mode, which is exactly the drift the table above warns about.
 
 ## Between packages: `workspace:*` and `exports`
 

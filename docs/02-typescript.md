@@ -111,7 +111,18 @@ TypeScript 7 only: `tsc -b --builders N` builds independent projects in parallel
 - **Live-source (default).** The language server follows references to dependency sources, so go-to-definition and unsaved edits propagate across packages.
 - **Boundary mode.** Set `"disableSourceOfProjectReferenceRedirect": true` in `tsconfig.base.json` and keep `pnpm dev` running. The editor reads only `.d.ts`; go-to-definition still reaches sources through `declarationMap`, but changes show after the watch rebuild. Use it when an editor slows down on a large graph.
 
-TS 6 language server and VS Code with the TS 7 server: **to verify** (editors cannot be driven from the sandbox this book was written in).
+### Checked against real language servers
+
+Both modes were driven over their protocols, with no editor UI: TypeScript 6.0.3's `tsserver` (its JSON protocol) and TypeScript 7.0.2's native server (`tsc --lsp -stdio`, standard LSP). Procedure: open `utils/src/index.ts`, ask for diagnostics and go-to-definition of `add`, then make an **unsaved** edit in `core/src/index.ts` (rename `add` to `addX`) and ask for `utils` diagnostics again, with `dist` already built.
+
+| Server              | Mode                  | Diagnostics in `utils` after the unsaved edit                                    | Go-to-definition of `add`    |
+| ------------------- | --------------------- | -------------------------------------------------------------------------------- | ---------------------------- |
+| TS 6.0.3 tsserver   | live-source (default) | `TS2724: '"@acme/core"' has no exported member named 'add'. Did you mean 'addX'` | `packages/core/src/index.ts` |
+| TS 6.0.3 tsserver   | boundary              | none (the server still reads the old `.d.ts`)                                    | `packages/core/src/index.ts` |
+| TS 7.0.2 native LSP | live-source (default) | the same TS2724 error                                                            | `packages/core/src/index.ts` |
+| TS 7.0.2 native LSP | boundary              | none                                                                             | `packages/core/src/index.ts` |
+
+In boundary mode the error appears only once the edit is saved and `tsc -b` rewrites `dist` (`pnpm dev` does that). What is **not** covered: the VS Code UI itself and its extension host; it runs these same servers, but that was not exercised.
 
 ## Tests and the build
 

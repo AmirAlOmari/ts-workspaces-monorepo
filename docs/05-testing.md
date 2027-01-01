@@ -27,6 +27,7 @@ Tests import `vitest`, never `vite-plus/test`, so the same files run under `pnpm
 
 ## Pitfalls
 
+- **Without the source condition, tests can silently run against `dist`.** Checked with Vitest 5.0.5: removing `ssr.resolve.conditions` from the config fails when `dist` does not exist (`Failed to resolve entry for package "@acme/core"`), but **passes** when `dist` is built, so a stale build would be tested instead of the current source. Vitest does not read `customConditions` from tsconfig (page [15](15-tools.md)), so the line in `vitest.config.ts` is load-bearing.
 - A type error in a test shows only in `typecheck:tests` or `lint`, because tests are outside the build projects.
 - Module mocks must be registered before the first import of the mocked module; `vi.resetModules()` and a dynamic `import()` do that in the demo.
 - Vitest transforms sources, so code that passes in tests can still fail under plain Node. `node --conditions=@acme/source apps/cli/src/index.ts` (run in CI) covers the Node path for the CLI.

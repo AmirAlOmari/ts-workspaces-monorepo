@@ -525,15 +525,11 @@ export function pathsVsWorkspace() {
       ["bad", "Node ignores tsconfig, same failure"],
       ["ok", "run with the @acme/source condition"],
     ],
+    ["Vitest", ["bad", "needs a duplicate alias in the config"], ["ok", "one conditions setting"]],
     [
-      "Vite, Vitest",
-      ["warn", "needs alias config or a plugin (unverified)"],
-      ["ok", "one conditions setting in the config"],
-    ],
-    [
-      "Any other tool",
-      ["warn", "its own alias table to keep in sync"],
-      ["ok", "reads node_modules and exports"],
+      "esbuild, tsx, Vite 8",
+      ["warn", "read paths when bundling or running"],
+      ["ok", "read exports; flag or automatic"],
     ],
   ];
   const icon = { ok: ["✓", C.green], bad: ["✗", C.red], warn: ["!", C.amber] };
@@ -565,7 +561,7 @@ export function pathsVsWorkspace() {
     s.add("</g>");
   });
   s.add(
-    text(300, 576, "Rows 2 and 3 on the paths side were run for this book; see page 11.", {
+    text(300, 576, "Every paths cell above was run for this book; see pages 11 and 15.", {
       size: 12,
       anchor: "middle",
       fill: C.dim,

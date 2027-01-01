@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" width="600" height="560" role="img" aria-labelledby="t d">
+<title id="t">Nx with non-transitive .d.ts inputs can reuse a stale result</title>
+<desc id="d">core gets a required field. mid only re-exports core, so its .d.ts text is unchanged. With transitive false Nx restores app from cache and misses the type error; with transitive true it rebuilds app and reports the error, as tsc -b does.</desc>
+<style>
+text{font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;fill:#e2e8f0}
+.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace}
+.b{font-weight:700}
+@keyframes a1{0%{fill:#1e293b;stroke:#475569}7.273%{fill:#1e293b;stroke:#475569}8.636%{fill:#273449;stroke:#fbbf24}14.545%{fill:#273449;stroke:#fbbf24}15.909%{fill:#1e293b;stroke:#fbbf24}96.364%{fill:#1e293b;stroke:#fbbf24}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a1{animation:a1 22s linear infinite}
+@keyframes a2{0%{opacity:0.3}14.545%{opacity:0.3}15.909%{opacity:1}96.364%{opacity:1}98.636%{opacity:0.3}100%{opacity:0.3}}.a2{animation:a2 22s linear infinite}
+@keyframes a3{0%{fill:#1e293b;stroke:#475569}17.273%{fill:#1e293b;stroke:#475569}18.636%{fill:#273449;stroke:#fbbf24}24.545%{fill:#273449;stroke:#fbbf24}25.909%{fill:#1e293b;stroke:#fbbf24}96.364%{fill:#1e293b;stroke:#fbbf24}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a3{animation:a3 22s linear infinite}
+@keyframes a4{0%{opacity:0.3}24.545%{opacity:0.3}25.909%{opacity:1}96.364%{opacity:1}98.636%{opacity:0.3}100%{opacity:0.3}}.a4{animation:a4 22s linear infinite}
+@keyframes a5{0%{fill:#1e293b;stroke:#475569}27.273%{fill:#1e293b;stroke:#475569}28.636%{fill:#273449;stroke:#f87171}34.545%{fill:#273449;stroke:#f87171}35.909%{fill:#1e293b;stroke:#f87171}96.364%{fill:#1e293b;stroke:#f87171}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a5{animation:a5 22s linear infinite}
+@keyframes a6{0%{opacity:0.3}34.545%{opacity:0.3}35.909%{opacity:1}96.364%{opacity:1}98.636%{opacity:0.3}100%{opacity:0.3}}.a6{animation:a6 22s linear infinite}
+@keyframes a7{0%{fill:#1e293b;stroke:#475569}52.727%{fill:#1e293b;stroke:#475569}54.091%{fill:#273449;stroke:#fbbf24}60%{fill:#273449;stroke:#fbbf24}61.364%{fill:#1e293b;stroke:#fbbf24}96.364%{fill:#1e293b;stroke:#fbbf24}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a7{animation:a7 22s linear infinite}
+@keyframes a8{0%{opacity:0.3}60%{opacity:0.3}61.364%{opacity:1}96.364%{opacity:1}98.636%{opacity:0.3}100%{opacity:0.3}}.a8{animation:a8 22s linear infinite}
+@keyframes a9{0%{fill:#1e293b;stroke:#475569}62.727%{fill:#1e293b;stroke:#475569}64.091%{fill:#273449;stroke:#fbbf24}70%{fill:#273449;stroke:#fbbf24}71.364%{fill:#1e293b;stroke:#fbbf24}96.364%{fill:#1e293b;stroke:#fbbf24}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a9{animation:a9 22s linear infinite}
+@keyframes a10{0%{opacity:0.3}70%{opacity:0.3}71.364%{opacity:1}96.364%{opacity:1}98.636%{opacity:0.3}100%{opacity:0.3}}.a10{animation:a10 22s linear infinite}
+@keyframes a11{0%{fill:#1e293b;stroke:#475569}72.727%{fill:#1e293b;stroke:#475569}74.091%{fill:#273449;stroke:#fbbf24}80%{fill:#273449;stroke:#fbbf24}81.364%{fill:#1e293b;stroke:#34d399}96.364%{fill:#1e293b;stroke:#34d399}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a11{animation:a11 22s linear infinite}
+@keyframes a12{0%{opacity:0.3}80%{opacity:0.3}81.364%{opacity:1}96.364%{opacity:1}98.636%{opacity:0.3}100%{opacity:0.3}}.a12{animation:a12 22s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="600" height="560" rx="14" fill="#0f172a"/>
+<text x="300" y="32" font-size="18" fill="#e2e8f0" text-anchor="middle" class="b">Same edit, two Nx input settings</text>
+<text x="155" y="66" font-size="15" fill="#f87171" text-anchor="middle" class="m b">transitive: false</text>
+<rect x="20" y="86" width="270" height="86" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" class="a1"/>
+<text x="36" y="118" font-size="16" fill="#e2e8f0" text-anchor="start" class="b">packages/core</text>
+<g class="a2" opacity="1"><text x="36" y="148" font-size="13" fill="#fbbf24" text-anchor="start" class="b">rebuilt</text></g>
+<rect x="20" y="190" width="270" height="86" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" class="a3"/>
+<text x="36" y="222" font-size="16" fill="#e2e8f0" text-anchor="start" class="b">packages/mid</text>
+<g class="a4" opacity="1"><text x="36" y="252" font-size="13" fill="#fbbf24" text-anchor="start" class="b">rebuilt (export *)</text></g>
+<rect x="20" y="294" width="270" height="86" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" class="a5"/>
+<text x="36" y="326" font-size="16" fill="#e2e8f0" text-anchor="start" class="b">apps/app</text>
+<g class="a6" opacity="1"><text x="36" y="356" font-size="13" fill="#f87171" text-anchor="start" class="b">local cache: stale pass</text></g>
+<text x="445" y="66" font-size="15" fill="#34d399" text-anchor="middle" class="m b">transitive: true</text>
+<rect x="310" y="86" width="270" height="86" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" class="a7"/>
+<text x="326" y="118" font-size="16" fill="#e2e8f0" text-anchor="start" class="b">packages/core</text>
+<g class="a8" opacity="1"><text x="326" y="148" font-size="13" fill="#fbbf24" text-anchor="start" class="b">rebuilt</text></g>
+<rect x="310" y="190" width="270" height="86" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" class="a9"/>
+<text x="326" y="222" font-size="16" fill="#e2e8f0" text-anchor="start" class="b">packages/mid</text>
+<g class="a10" opacity="1"><text x="326" y="252" font-size="13" fill="#fbbf24" text-anchor="start" class="b">rebuilt (export *)</text></g>
+<rect x="310" y="294" width="270" height="86" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2.5" class="a11"/>
+<text x="326" y="326" font-size="16" fill="#e2e8f0" text-anchor="start" class="b">apps/app</text>
+<g class="a12" opacity="1"><text x="326" y="356" font-size="13" fill="#34d399" text-anchor="start" class="b">rebuilt: TS2741 reported</text></g>
+<text x="300" y="424" font-size="14" fill="#e2e8f0" text-anchor="middle" class="b">Ground truth, tsc -b: apps/app fails with TS2741.</text>
+<text x="300" y="452" font-size="13" fill="#94a3b8" text-anchor="middle">mid's .d.ts is just export * from core, so its text never changes.</text>
+<text x="300" y="474" font-size="13" fill="#94a3b8" text-anchor="middle">Without transitive hashing, app's inputs look unchanged.</text>
+<text x="300" y="510" font-size="12" fill="#94a3b8" text-anchor="middle">Nx 24.0.1, TS 7.0.2. tsc -b handles this case correctly (page 2).</text>
+</svg>

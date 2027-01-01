@@ -18,6 +18,7 @@ A reusable starting point for TypeScript projects: pnpm workspaces for linking, 
 | [12. Life of a command](12-life-of-a-command.md)                    | `install`, `build`, `typecheck`, `test` and a Node run, step by step       |
 | [13. Troubleshooting](13-troubleshooting.md)                        | Error codes and symptoms with reproduced causes and fixes                  |
 | [14. Glossary and cheat sheet](14-glossary.md)                      | Terms, commands, files, error codes on one page                            |
+| [15. Tools and runtimes compared](15-tools.md)                      | Node, tsx, esbuild, Vite, Vitest: what each reads from tsconfig, measured  |
 
 ## About the diagrams
 

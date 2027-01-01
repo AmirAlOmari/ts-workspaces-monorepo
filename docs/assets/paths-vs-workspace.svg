@@ -54,31 +54,28 @@ text{font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sa
 <text x="446" y="344" font-size="13" fill="#e2e8f0" text-anchor="start">condition</text>
 </g>
 <g class="a4" opacity="1">
-<text x="20" y="418" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">Vite, Vitest</text>
-<rect x="228" y="374" width="170" height="82" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.8"/>
-<text x="246" y="412" font-size="26" fill="#fbbf24" text-anchor="middle" class="b">!</text>
-<text x="264" y="404" font-size="13" fill="#e2e8f0" text-anchor="start">needs alias</text>
-<text x="264" y="421" font-size="13" fill="#e2e8f0" text-anchor="start">config or a</text>
-<text x="264" y="438" font-size="13" fill="#e2e8f0" text-anchor="start">plugin</text>
-<text x="264" y="455" font-size="13" fill="#e2e8f0" text-anchor="start">(unverified)</text>
+<text x="20" y="418" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">Vitest</text>
+<rect x="228" y="374" width="170" height="82" rx="10" fill="#1e293b" stroke="#f87171" stroke-width="1.8"/>
+<text x="246" y="412" font-size="26" fill="#f87171" text-anchor="middle" class="b">✗</text>
+<text x="264" y="404" font-size="13" fill="#e2e8f0" text-anchor="start">needs a duplicate</text>
+<text x="264" y="421" font-size="13" fill="#e2e8f0" text-anchor="start">alias in the</text>
+<text x="264" y="438" font-size="13" fill="#e2e8f0" text-anchor="start">config</text>
 <rect x="410" y="374" width="170" height="82" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.8"/>
 <text x="428" y="412" font-size="26" fill="#34d399" text-anchor="middle" class="b">✓</text>
 <text x="446" y="404" font-size="13" fill="#e2e8f0" text-anchor="start">one conditions</text>
-<text x="446" y="421" font-size="13" fill="#e2e8f0" text-anchor="start">setting in the</text>
-<text x="446" y="438" font-size="13" fill="#e2e8f0" text-anchor="start">config</text>
+<text x="446" y="421" font-size="13" fill="#e2e8f0" text-anchor="start">setting</text>
 </g>
 <g class="a5" opacity="1">
-<text x="20" y="512" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">Any other tool</text>
+<text x="20" y="512" font-size="14" fill="#e2e8f0" text-anchor="start" class="b">esbuild, tsx, Vite 8</text>
 <rect x="228" y="468" width="170" height="82" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.8"/>
 <text x="246" y="506" font-size="26" fill="#fbbf24" text-anchor="middle" class="b">!</text>
-<text x="264" y="498" font-size="13" fill="#e2e8f0" text-anchor="start">its own alias</text>
-<text x="264" y="515" font-size="13" fill="#e2e8f0" text-anchor="start">table to keep in</text>
-<text x="264" y="532" font-size="13" fill="#e2e8f0" text-anchor="start">sync</text>
+<text x="264" y="498" font-size="13" fill="#e2e8f0" text-anchor="start">read paths when</text>
+<text x="264" y="515" font-size="13" fill="#e2e8f0" text-anchor="start">bundling or</text>
+<text x="264" y="532" font-size="13" fill="#e2e8f0" text-anchor="start">running</text>
 <rect x="410" y="468" width="170" height="82" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.8"/>
 <text x="428" y="506" font-size="26" fill="#34d399" text-anchor="middle" class="b">✓</text>
-<text x="446" y="498" font-size="13" fill="#e2e8f0" text-anchor="start">reads</text>
-<text x="446" y="515" font-size="13" fill="#e2e8f0" text-anchor="start">node_modules and</text>
-<text x="446" y="532" font-size="13" fill="#e2e8f0" text-anchor="start">exports</text>
+<text x="446" y="498" font-size="13" fill="#e2e8f0" text-anchor="start">read exports;</text>
+<text x="446" y="515" font-size="13" fill="#e2e8f0" text-anchor="start">flag or automatic</text>
 </g>
-<text x="300" y="576" font-size="12" fill="#94a3b8" text-anchor="middle">Rows 2 and 3 on the paths side were run for this book; see page 11.</text>
+<text x="300" y="576" font-size="12" fill="#94a3b8" text-anchor="middle">Every paths cell above was run for this book; see pages 11 and 15.</text>
 </svg>

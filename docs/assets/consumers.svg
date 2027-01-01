@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" width="600" height="640" role="img" aria-labelledby="t d">
+<title id="t">What each tool reads from tsconfig</title>
+<desc id="d">Node needs a conditions flag and ignores tsconfig. tsc reads customConditions and paths. tsx and esbuild read paths but need a conditions flag. Vite 8 build reads both automatically. Vitest reads neither and needs ssr.resolve.conditions.</desc>
+<style>
+text{font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;fill:#e2e8f0}
+.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace}
+.b{font-weight:700}
+@keyframes a1{0%{opacity:0.25}4.545%{opacity:0.25}6.364%{opacity:1}96.364%{opacity:1}98.636%{opacity:0.25}100%{opacity:0.25}}.a1{animation:a1 22s linear infinite}
+@keyframes a2{0%{fill:#1e293b;stroke:#475569}4.545%{fill:#1e293b;stroke:#475569}5.909%{fill:#273449;stroke:#fbbf24}12.727%{fill:#273449;stroke:#fbbf24}14.091%{fill:#1e293b;stroke:#475569}96.364%{fill:#1e293b;stroke:#475569}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a2{animation:a2 22s linear infinite}
+@keyframes a3{0%{opacity:0.25}16.364%{opacity:0.25}18.182%{opacity:1}96.364%{opacity:1}98.636%{opacity:0.25}100%{opacity:0.25}}.a3{animation:a3 22s linear infinite}
+@keyframes a4{0%{fill:#1e293b;stroke:#475569}16.364%{fill:#1e293b;stroke:#475569}17.727%{fill:#273449;stroke:#fbbf24}24.545%{fill:#273449;stroke:#fbbf24}25.909%{fill:#1e293b;stroke:#475569}96.364%{fill:#1e293b;stroke:#475569}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a4{animation:a4 22s linear infinite}
+@keyframes a5{0%{opacity:0.25}28.182%{opacity:0.25}30%{opacity:1}96.364%{opacity:1}98.636%{opacity:0.25}100%{opacity:0.25}}.a5{animation:a5 22s linear infinite}
+@keyframes a6{0%{fill:#1e293b;stroke:#475569}28.182%{fill:#1e293b;stroke:#475569}29.545%{fill:#273449;stroke:#fbbf24}36.364%{fill:#273449;stroke:#fbbf24}37.727%{fill:#1e293b;stroke:#475569}96.364%{fill:#1e293b;stroke:#475569}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a6{animation:a6 22s linear infinite}
+@keyframes a7{0%{opacity:0.25}40%{opacity:0.25}41.818%{opacity:1}96.364%{opacity:1}98.636%{opacity:0.25}100%{opacity:0.25}}.a7{animation:a7 22s linear infinite}
+@keyframes a8{0%{fill:#1e293b;stroke:#475569}40%{fill:#1e293b;stroke:#475569}41.364%{fill:#273449;stroke:#fbbf24}48.182%{fill:#273449;stroke:#fbbf24}49.545%{fill:#1e293b;stroke:#475569}96.364%{fill:#1e293b;stroke:#475569}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a8{animation:a8 22s linear infinite}
+@keyframes a9{0%{opacity:0.25}51.818%{opacity:0.25}53.636%{opacity:1}96.364%{opacity:1}98.636%{opacity:0.25}100%{opacity:0.25}}.a9{animation:a9 22s linear infinite}
+@keyframes a10{0%{fill:#1e293b;stroke:#475569}51.818%{fill:#1e293b;stroke:#475569}53.182%{fill:#273449;stroke:#fbbf24}60%{fill:#273449;stroke:#fbbf24}61.364%{fill:#1e293b;stroke:#475569}96.364%{fill:#1e293b;stroke:#475569}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a10{animation:a10 22s linear infinite}
+@keyframes a11{0%{opacity:0.25}63.636%{opacity:0.25}65.455%{opacity:1}96.364%{opacity:1}98.636%{opacity:0.25}100%{opacity:0.25}}.a11{animation:a11 22s linear infinite}
+@keyframes a12{0%{fill:#1e293b;stroke:#475569}63.636%{fill:#1e293b;stroke:#475569}65%{fill:#273449;stroke:#fbbf24}71.818%{fill:#273449;stroke:#fbbf24}73.182%{fill:#1e293b;stroke:#475569}96.364%{fill:#1e293b;stroke:#475569}98.636%{fill:#1e293b;stroke:#475569}100%{fill:#1e293b;stroke:#475569}}.a12{animation:a12 22s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="600" height="640" rx="14" fill="#0f172a"/>
+<text x="300" y="32" font-size="18" fill="#e2e8f0" text-anchor="middle" class="b">Who reads tsconfig, who needs a flag</text>
+<text x="240" y="66" font-size="13" fill="#94a3b8" text-anchor="middle" class="b">customConditions</text>
+<text x="353" y="66" font-size="13" fill="#94a3b8" text-anchor="middle" class="b">paths</text>
+<text x="491" y="66" font-size="13" fill="#94a3b8" text-anchor="middle" class="b">to run on sources</text>
+<rect x="20" y="80" width="560" height="62" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2" class="a2"/>
+<g class="a1" opacity="1">
+<text x="32" y="117" font-size="15" fill="#e2e8f0" text-anchor="start" class="b">Node 24</text>
+<text x="240" y="113" font-size="24" fill="#f87171" text-anchor="middle" class="b">✗</text>
+<text x="240" y="132" font-size="11" fill="#94a3b8" text-anchor="middle">n/a</text>
+<text x="353" y="113" font-size="24" fill="#f87171" text-anchor="middle" class="b">✗</text>
+<text x="491" y="117" font-size="11.5" fill="#fbbf24" text-anchor="middle" class="m">--conditions=@acme/source</text>
+</g>
+<rect x="20" y="152" width="560" height="62" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2" class="a4"/>
+<g class="a3" opacity="1">
+<text x="32" y="189" font-size="15" fill="#e2e8f0" text-anchor="start" class="b">tsc / tsserver</text>
+<text x="240" y="185" font-size="24" fill="#34d399" text-anchor="middle" class="b">✓</text>
+<text x="240" y="204" font-size="11" fill="#94a3b8" text-anchor="middle">reads it</text>
+<text x="353" y="185" font-size="24" fill="#34d399" text-anchor="middle" class="b">✓</text>
+<text x="491" y="189" font-size="13" fill="#fbbf24" text-anchor="middle" class="m">customConditions</text>
+</g>
+<rect x="20" y="224" width="560" height="62" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2" class="a6"/>
+<g class="a5" opacity="1">
+<text x="32" y="261" font-size="15" fill="#e2e8f0" text-anchor="start" class="b">tsx 4.23</text>
+<text x="240" y="257" font-size="24" fill="#f87171" text-anchor="middle" class="b">✗</text>
+<text x="353" y="257" font-size="24" fill="#34d399" text-anchor="middle" class="b">✓</text>
+<text x="491" y="261" font-size="11.5" fill="#fbbf24" text-anchor="middle" class="m">--conditions=@acme/source</text>
+</g>
+<rect x="20" y="296" width="560" height="62" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2" class="a8"/>
+<g class="a7" opacity="1">
+<text x="32" y="333" font-size="15" fill="#e2e8f0" text-anchor="start" class="b">esbuild 0.28</text>
+<text x="240" y="329" font-size="24" fill="#f87171" text-anchor="middle" class="b">✗</text>
+<text x="353" y="329" font-size="24" fill="#34d399" text-anchor="middle" class="b">✓</text>
+<text x="353" y="348" font-size="11" fill="#94a3b8" text-anchor="middle">bundling</text>
+<text x="491" y="333" font-size="11.5" fill="#fbbf24" text-anchor="middle" class="m">--conditions=@acme/source</text>
+</g>
+<rect x="20" y="368" width="560" height="62" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2" class="a10"/>
+<g class="a9" opacity="1">
+<text x="32" y="405" font-size="15" fill="#e2e8f0" text-anchor="start" class="b">Vite 8.4 build</text>
+<text x="240" y="401" font-size="24" fill="#34d399" text-anchor="middle" class="b">✓</text>
+<text x="240" y="420" font-size="11" fill="#94a3b8" text-anchor="middle">automatic</text>
+<text x="353" y="401" font-size="24" fill="#34d399" text-anchor="middle" class="b">✓</text>
+<text x="353" y="420" font-size="11" fill="#94a3b8" text-anchor="middle">automatic</text>
+<text x="491" y="405" font-size="13" fill="#34d399" text-anchor="middle" class="m">nothing to set</text>
+</g>
+<rect x="20" y="440" width="560" height="62" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2" class="a12"/>
+<g class="a11" opacity="1">
+<text x="32" y="477" font-size="15" fill="#e2e8f0" text-anchor="start" class="b">Vitest 5.0</text>
+<text x="240" y="473" font-size="24" fill="#f87171" text-anchor="middle" class="b">✗</text>
+<text x="353" y="473" font-size="24" fill="#f87171" text-anchor="middle" class="b">✗</text>
+<text x="491" y="477" font-size="13" fill="#fbbf24" text-anchor="middle" class="m">ssr.resolve.conditions</text>
+</g>
+<text x="300" y="548" font-size="12" fill="#94a3b8" text-anchor="middle">Node 24.24, tsx 4.23.18, esbuild 0.28.2, Vite 8.4.6, Vitest 5.0.5 (Vite 8.3.5).</text>
+<text x="300" y="570" font-size="13" fill="#fbbf24" text-anchor="middle">Vitest with no flag still passes when dist exists, testing dist, not source.</text>
+<text x="300" y="604" font-size="12" fill="#94a3b8" text-anchor="middle">Unbundled output (esbuild transform only, tsc emit) keeps the alias text.</text>
+</svg>
